@@ -13,6 +13,7 @@
     "start": "next start",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/check-site-url.ts && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:trial": "node scripts/check-site-url.ts && opennextjs-cloudflare build && node scripts/trial.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",

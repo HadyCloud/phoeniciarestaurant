@@ -100,6 +100,16 @@ test("search engines: canonical, share image, structured data, sitemap", async (
     expect((await request.get(icon)).status()).toBe(200);
 });
 
+test("test addresses stay out of search engines, the real one does not", async ({ request }) => {
+  test.skip(!!process.env.E2E_URL, "a published address answers to its own name only");
+  for (const path of ["/", "/carte"]) {
+    const tried = await request.get(path, { headers: { host: "phoenicia.essai.workers.dev" } });
+    expect(tried.headers()["x-robots-tag"], path).toBe("noindex");
+    const real = await request.get(path, { headers: { host: "phoenicia.example" } });
+    expect(real.headers()["x-robots-tag"], path).toBeUndefined();
+  }
+});
+
 test("every link of the site leads somewhere", async ({ page, request }) => {
   const seen = new Set<string>();
   for (const path of ["/", "/carte"]) {

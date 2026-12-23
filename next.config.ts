@@ -17,6 +17,12 @@ const config: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
+        // Test addresses stay out of search engines. The real domain is not concerned.
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.workers\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/(images|video)/:path*",
         // File names stay the same when a photo or a film is replaced, so never "immutable".
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],

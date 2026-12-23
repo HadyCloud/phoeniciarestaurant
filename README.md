@@ -80,6 +80,8 @@ Le formulaire prend alors la place du numéro dans la section Réserver, et les 
 
 Les trois derniers contrôlent la version compilée : faire d'abord `pnpm build`. `pnpm e2e` lance ensuite le site tout seul ; pour `screens` et `lighthouse`, lancer `pnpm start` dans un autre terminal.
 
+Pour tester une adresse déjà publiée : `E2E_URL=https://adresse-du-site.fr pnpm e2e`.
+
 La première fois, `pnpm exec playwright install chromium` installe le navigateur. Pour en utiliser un autre, donner son chemin dans `CHROMIUM_PATH`.
 
 Une adresse finissant par `?motion=reduce` montre le site sans animation.
@@ -93,13 +95,27 @@ Une adresse finissant par `?motion=reduce` montre le site sans animation.
 NEXT_PUBLIC_SITE_URL=https://adresse-du-site.fr pnpm cf:deploy
 ```
 
-La commande refuse de partir sans adresse : sinon l'image de partage et les liens pour Google seraient faux.
+La commande refuse de partir sans adresse : sinon l'image de partage et les liens pour Google seraient faux. Depuis un ordinateur, se connecter d'abord avec `pnpm exec wrangler login`.
+
+Autre solution, sans ordinateur : dans Cloudflare, ouvrir le Worker `phoenicia`, puis Settings → Builds → Connect, et choisir ce dépôt. Commande de déploiement : `pnpm cf:deploy`. Variable de compilation : `NEXT_PUBLIC_SITE_URL`. Le site se republie alors à chaque modification. Pas encore essayé.
 
 3. Dans Cloudflare, relier le domaine au Worker `phoenicia` (nom dans `wrangler.jsonc`).
 4. Mettre la nouvelle adresse sur la fiche Google et sur Instagram.
 5. Envoyer `https://adresse-du-site.fr/sitemap.xml` dans la Search Console.
 
 `pnpm cf:preview` montre le résultat sur votre machine avant de publier.
+
+### La version d'essai
+
+Une adresse en `workers.dev` est toujours masquée de Google ; le vrai domaine ne l'est pas. Pour mettre l'essai à jour depuis une session Claude Code :
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://phoenicia.votre-compte.workers.dev pnpm cf:trial
+```
+
+Ces sessions ne peuvent pas envoyer les photos et les films à part, comme le fait `pnpm cf:deploy` : ils voyagent dans le Worker, limité à 64 Mio (57 aujourd'hui). À garder pour les essais, car chaque fichier compte alors comme une demande au Worker, et la première visite après une pause est plus lente.
+
+`pnpm cf:deploy` remplace l'essai : c'est le même Worker.
 
 ## Documentation
 
