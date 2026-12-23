@@ -27,10 +27,11 @@ for (const width of [320, 360, 390, 430, 768]) {
         const { overflow, small, gap, cut } = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           // Text beyond the edges of the screen, or a word broken in two. The rows made to slide sideways are exempt.
-          cut: [...document.querySelectorAll("h1, h2, h3, h4, p, a, button, td, th, li")]
+          cut: [...document.querySelectorAll("h1, h2, h3, h4, p, a, button, td, th, li, span, em")]
             .filter(
               (e) =>
-                e.checkVisibility() && !e.closest(".marquee, .ticker, [data-testid=menu-tabs], .sr-only"),
+                e.checkVisibility() &&
+                !e.closest(".marquee, .ticker, .snap-x, [data-testid=menu-tabs], .sr-only"),
             )
             .filter((e) => !e.closest("[data-testid=signature-panel]"))
             .flatMap((e) =>
