@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+/* Phoenicia design tokens (Tailwind v4, CSS-first).
+   Sampled from the logo (black disc, gold cedar), the printed menu (black paper, gold prices) and the room
+   (brick wall, taupe walls, wooden shelves). Pages are mostly paper; charcoal, brick and sand come in as bands.
+   Square buttons, no shadows; rounded corners only on photos, cards and the map. */
+@theme {
+  /* Wipe Tailwind's defaults so nothing outside the house palette can be used by accident. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  /* Charcoal: the disc of the logo and the paper of the printed menu */
+  --color-charbon: #16120e;
+  --color-charbon-deep: #0d0b09;
+  --color-charbon-light: #2b241c;
+  --color-line: #4d4133;
+  /* Gold: bright on dark only. "or-ink" is the same gold made readable on light paper. */
+  --color-or: #dcb170;
+  --color-or-light: #eccf95;
+  --color-or-ink: #704d15;
+  /* Light grounds */
+  --color-paper: #f6f0e4;
+  --color-paper-deep: #ebe1cd;
+  --color-creme: #eee5d0; /* text on dark */
+  --color-taupe: #5f5147; /* muted text on light */
+  --color-sable: #ddcfba;
+  --color-sable-card: #efe6d6;
+  /* Brick wall of the room, darkened */
+  --color-brique: #6e3b23;
+  --color-brique-deep: #48240f;
+  /* "Open" dot of the live status, on dark and on light */
+  --color-ouvert: #9ccf7c;
+  --color-vert: #4f7d2c;
+
+  --font-display: var(--font-dm-serif), "Times New Roman", serif;
+  --font-sans: var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-house: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fluid scale */
+  --text-display: clamp(3.5rem, 9vw, 8.75rem);
+  --text-display--line-height: 0.95;
+  --text-headline: clamp(2.35rem, 4.7vw, 4.75rem);
+  --text-headline--line-height: 1.02;
+  --text-title: clamp(1.75rem, 2.5vw, 2.5rem);
+  --text-title--line-height: 1.08;
+  --text-dish: clamp(1.375rem, 1.7vw, 1.625rem);
+  --text-dish--line-height: 1.15;
+  --text-lead: clamp(1.1875rem, 1.35vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+
+  --tracking-label: 0.15em;
+}
+
+/* Semantic colours, resolved per band (see .theme-* below): components say text-fg, bg-surface, border-rule… */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-ornament: var(--ornament);
+  --color-card: var(--card);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ticker-h: 2.25rem;
+    --nav-h: 6.5rem; /* phone: logo row + links row */
+    --header-h: calc(var(--ticker-h) + var(--nav-h));
+    --gutter: clamp(1.25rem, 3.2vw, 3rem);
+    --container: 82.5rem;
+    /* Vertical padding of a band */
+    --band: clamp(3.25rem, 6vw, 4rem);
+    /* Outlined 01–05 above each signature photo */
+    --num: clamp(3.25rem, 6.2vw, 6.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --nav-h: 4.75rem;
+      --band: 6rem;
+    }
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-charbon);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  /* A band already has its own padding above the title. */
+  section[id] {
+    scroll-margin-top: calc(var(--header-h) - var(--band) * 0.35);
+  }
+
+  ::selection {
+    background: var(--color-or);
+    color: var(--color-charbon);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent, var(--color-or-ink));
+    outline-offset: 3px;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* The second beat of a title goes to the next line in one piece. */
+  .display em {
+    display: inline-block;
+    font-family: var(--font-dm-serif-italic), "Times New Roman", serif;
+    font-style: italic;
+  }
+
+  /* One container for the header, the hero and every band: all edges line up by construction. */
+  .container-x {
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+  }
+
+  .band {
+    padding-block: var(--band);
+  }
+
+  /* Shade over the hero film: header and tagline stay readable (AA) on its brightest frame. */
+  .film-shade {
+    background:
+      linear-gradient(
+        to bottom,
+        rgb(13 11 9 / 0.76),
+        rgb(13 11 9 / 0.6) var(--header-h),
+        transparent calc(var(--header-h) * 2)
+      ),
+      linear-gradient(to bottom, rgb(13 11 9 / 0.14) 42%, rgb(13 11 9 / 0.55) 68%, rgb(13 11 9 / 0.9));
+  }
+
+  /* Outlined serif index (01–05) */
+  .index-outline {
+    font-family: var(--font-display);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+    line-height: 0.8;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The logo's ornament: a hairline fading out on each side of a diamond. */
+  .filet {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    color: var(--ornament);
+  }
+  .filet::before,
+  .filet::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, currentColor);
+  }
+  .filet::after {
+    background: linear-gradient(to left, transparent, currentColor);
+  }
+  [dir="rtl"] .filet::before {
+    background: linear-gradient(to left, transparent, currentColor);
+  }
+  [dir="rtl"] .filet::after {
+    background: linear-gradient(to right, transparent, currentColor);
+  }
+
+  .losange {
+    display: block;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    flex: none;
+    rotate: 45deg;
+    background: currentColor;
+  }
+
+  /* Gold of the logo: light sweeping over metal. Used on masks only, never on running text. */
+  .or-metal {
+    background-image: var(--metal);
+  }
+}
+
+/* The logo's gold as it is on black, and the same gold in the shade, to stay visible on light paper. */
+:root {
+  --metal-clair: linear-gradient(100deg, #b8955c 0%, #dcb170 18%, #f3dba6 36%, #dcb170 54%, #c09c62 72%, #eccf95 88%, #c9a468 100%);
+  --metal-ombre: linear-gradient(100deg, #7d5a1f 0%, #a37a35 22%, #c1974f 38%, #a37a35 56%, #85622a 78%, #b08a48 100%);
+}
+
+/* Band themes: each section picks one and its children follow. */
+.theme-paper {
+  --metal: var(--metal-ombre);
+  --surface: var(--color-paper);
+  --card: var(--color-paper-deep);
+  --fg: var(--color-charbon);
+  --muted: var(--color-taupe);
+  --rule: #d8cab0;
+  --accent: var(--color-or-ink);
+  --ornament: #b08a48;
+}
+.theme-sable {
+  --metal: var(--metal-ombre);
+  --surface: var(--color-sable);
+  --card: var(--color-sable-card);
+  --fg: var(--color-charbon);
+  --muted: var(--color-taupe);
+  --rule: #cbb999;
+  --accent: var(--color-or-ink);
+  --ornament: #96733a;
+}
+.theme-brique {
+  --metal: var(--metal-clair);
+  --surface: var(--color-brique);
+  --card: var(--color-brique-deep);
+  --fg: var(--color-paper);
+  --muted: #ead3bd;
+  --rule: #96604a;
+  --accent: var(--color-or-light);
+  --ornament: var(--color-or-light);
+}
+.theme-charbon {
+  --metal: var(--metal-clair);
+  --surface: var(--color-charbon);
+  --card: var(--color-charbon-light);
+  --fg: var(--color-creme);
+  --muted: #c9bba6;
+  --rule: var(--color-line);
+  --accent: var(--color-or);
+  --ornament: var(--color-or);
+}
+.theme-nuit {
+  --metal: var(--metal-clair);
+  --surface: var(--color-charbon-deep);
+  --card: var(--color-charbon);
+  --fg: var(--color-creme);
+  --muted: #c9bba6;
+  --rule: #3a3127;
+  --accent: var(--color-or);
+  --ornament: var(--color-or);
+}
+
+/* Row of pointed arches: the next band's colour rises into this one (set the colour with text-*). */
+.arcade {
+  height: 1.5rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
+    repeat-x center bottom / 3rem 1.5rem;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
+    repeat-x center bottom / 3rem 1.5rem;
+}
+
+/* The two textures are SVG filters, slow to draw on a phone: they come in just after the first paint. */
+@keyframes texture {
+  from {
+    background-image: none;
+  }
+}
+
+/* The black paper of the printed menu: a fine, slightly fibrous grain over the band's own colour. */
+.papier-noir {
+  animation: texture 1ms 0.7s backwards;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.55 0.62' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.84  0 0 0 0 0.68  0 0 0 1.5 -0.72'/></filter><rect width='100%' height='100%' filter='url(%23p)' opacity='0.2'/></svg>");
+  background-size: 320px 320px;
+}
+
+/* Film grain, 4.5 % opacity, never intercepts the pointer. */
+.grain {
+  animation: texture 1ms 0.7s backwards;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* Top ticker and review rows: a track holds identical copies, and moves by a whole number of them to loop
+   without a seam (ticker: 2 of 4, reviews: 1 of 3). */
+@keyframes defile {
+  to {
+    transform: translateX(var(--shift, -50%));
+  }
+}
+.ticker-track,
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: defile 55s linear infinite;
+}
+.marquee-track {
+  --shift: calc(-100% / 3);
+  animation-duration: 75s;
+}
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.ticker:hover .ticker-track,
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.4rem transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+/* Lines that rise on first paint in pure CSS (no hydration wait). */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.rise {
+  display: block;
+  animation: rise 0.9s var(--ease-house) both;
+}
+.fade-in {
+  animation: fade 1.2s var(--ease-house) both;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Reduced motion: the system setting, ?motion=reduce in the address or the switch in the footer (html[data-motion]).
+   Nothing moves, and anything waiting for a reveal is simply visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .marquee {
+    overflow-x: auto !important;
+  }
+  .marquee-track > [aria-hidden] {
+    display: none !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="reduce"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+html[data-motion="reduce"] .marquee {
+  overflow-x: auto !important;
+}
+html[data-motion="reduce"] .marquee-track > [aria-hidden] {
+  display: none !important;
+}
+
+/* Arabic: its own faces, no letter-spacing (it would break the joined letters), no italics, mirrored by dir="rtl". */
+html[lang="ar"] {
+  --font-display: var(--font-amiri), var(--font-dm-serif), "Times New Roman", serif;
+  --font-sans: var(--font-noto-arabic), var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
+  --text-headline--line-height: 1.3;
+  --text-display--line-height: 1.25;
+  --text-title--line-height: 1.4;
+  --text-dish--line-height: 1.45;
+}
+html[lang="ar"] *:not([dir="ltr"], [dir="ltr"] *) {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+}
