@@ -88,8 +88,8 @@
 | Défilement, sur un téléphone simulé au processeur ralenti quatre fois | Une image toutes les 17 ms dans la table des signatures, comme dans les autres sections |
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
-| Version d'essai publiée chez Cloudflare | 32 tests passent sur l'adresse réelle (le 33e ne concerne que la version locale). L'un d'eux a d'abord attendu une page sans réponse, puis a réussi quatre fois de suite ; trente autres chargements de l'accueil ont tous abouti. 462 fichiers identiques à l'octet près |
-| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Avec la table des signatures : accueil 98, 97, 96 · La Carte 95, 98, 95. Avant, le 24 décembre : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
+| Version d'essai publiée chez Cloudflare | 32 tests passent sur l'adresse réelle (le 33e ne concerne que la version locale). Un blocage isolé le 24 décembre, une page restée sans réponse, ne s'est pas reproduit en quarante chargements. 459 fichiers identiques à l'octet près |
+| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Version actuelle : accueil 96, 96, 97 · La Carte 96, 96, 97. Avant la table des signatures : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
 | Adresses absolues, compilé avec un domaine fictif | Page canonique, image de partage, plan du site et données structurées portent toutes ce domaine |
 | Réservation en ligne, avec un faux formulaire | Il remplace le numéro et prend sa hauteur, en trois langues |
 | Lighthouse téléphone, servi comme chez Cloudflare (HTTP/2, brotli), 3 mesures | Accueil 97, 98, 97 · La Carte 97, 98, 99 |
