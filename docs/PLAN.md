@@ -75,10 +75,6 @@
 | Photos et films gardés une semaine par les navigateurs, pas un an | Le nom du fichier ne change pas quand on remplace une photo |
 | Film fait en partie de photos animées par un mouvement de caméra | Peu de vidéos publiques, et aucune image générée |
 
-## En attente d'un choix
-
-La page `/essai` montre deux autres présentations des cinq signatures : la pile et la liste. Elle n'existe que sur une adresse d'essai, aucun lien n'y mène et Google ne la voit pas. Une fois le choix fait, supprimer `src/app/essai/` et `src/components/sections/home/essai/`.
-
 ## Contrôles des 23 et 24 décembre 2026
 
 | Contrôle | Résultat |

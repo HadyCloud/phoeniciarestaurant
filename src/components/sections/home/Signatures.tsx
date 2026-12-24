@@ -5,8 +5,10 @@ import { Arrow } from "@/components/ui/icons";
 import { Arcade } from "@/components/ui/Ornament";
 import { Picture } from "@/components/ui/Picture";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { type Dictionary, routes } from "@/i18n";
-import { signaturePlats } from "./signature-plats";
+import { menuItemById, SIGNATURE_IDS } from "@/content/menu";
+import { photoById } from "@/content/photos";
+import { type Dictionary, type Lang, routes } from "@/i18n";
+import { formatPrice } from "@/lib/format";
 
 /**
  * The five dishes to start with, laid on one long dark table: no frame, each plate comes out of the shade
@@ -14,6 +16,8 @@ import { signaturePlats } from "./signature-plats";
  */
 export function Signatures({ dict }: { dict: Dictionary }) {
   const s = dict.signatures;
+  const lang = dict.lang as Lang;
+  const dishes = SIGNATURE_IDS.map(menuItemById).filter((item) => item !== undefined);
   const all = (className: string) => (
     <ButtonLink href={routes.carte} variant="underline" className={className}>
       {s.all} <Arrow />
@@ -34,29 +38,29 @@ export function Signatures({ dict }: { dict: Dictionary }) {
 
       <div className="tablee theme-nuit bg-surface text-fg" data-testid="table">
         <ul className="tablee-liste">
-          {signaturePlats(dict).map((plat) => (
-            <SeenItem key={plat.id} className="tablee-place" data-plat={plat.id} data-testid="signature">
-              <TransitionLink href={plat.href} className="tablee-plat">
+          {dishes.map(({ id, name, price, description, photo }) => (
+            <SeenItem key={id} className="tablee-place" data-plat={id} data-testid="signature">
+              <TransitionLink href={`${routes.carte}#${id}`} className="tablee-plat">
                 <span className="tablee-photo">
                   <span data-reveal="" className="tablee-lampe">
                     <Picture
-                      id={plat.photo}
-                      alt={plat.alt}
-                      placeholder={plat.name}
+                      id={photo}
+                      alt={(photo && photoById(photo)?.alt[lang]) || name[lang]}
+                      placeholder={name[lang]}
                       sizes="(min-width: 120rem) 40rem, (min-width: 48rem) 33vw, 88vw"
                     />
                   </span>
                 </span>
                 <span className="tablee-nom">
                   <span className="display max-w-(--mots) text-balance text-(length:--nom) leading-[1.04]">
-                    {plat.name}
+                    {name[lang]}
                   </span>
                   <span className="display tabular mt-2.5 text-(length:--prix) text-accent leading-none">
-                    {plat.price}
+                    {price === null ? dict.carte.priceTbd : formatPrice(price, lang)}
                   </span>
                   <span className="tablee-detail text-balance text-[clamp(0.9375rem,calc(var(--u)*1.18),1.1875rem)] text-muted leading-[1.36]">
                     <span data-testid="ingredients" className="min-h-0 overflow-hidden">
-                      <span className="block pt-3">{plat.description}</span>
+                      <span className="block pt-3">{description?.[lang]}</span>
                     </span>
                   </span>
                 </span>
