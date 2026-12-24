@@ -26,7 +26,8 @@
 
 1. **Accueil** : vidéo et logo · signatures · avis · réserver · infos
 2. **La Carte** : 11 catégories, onglets collants, photos en grand
-3. Page 404 et page d'erreur dans la voix de la maison
+3. **Mentions légales** : éditeur, hébergeur, données
+4. Page 404 et page d'erreur dans la voix de la maison
 
 **Titres**
 
@@ -44,7 +45,7 @@
 
 | Dossier | Rôle |
 |---|---|
-| `src/config/site.ts` | Tous les faits : adresse, horaires, téléphone, note, société (pour les mentions légales, non affichées). Chaque fait incertain porte `confirmed: false` et sa source |
+| `src/config/site.ts` | Tous les faits : adresse, horaires, téléphone, note, mentions légales. Chaque fait incertain porte `confirmed: false` et sa source |
 | `src/content/` | Carte (contrôlée par un schéma Zod), avis, photos |
 | `src/i18n/` | Textes en français, anglais, arabe. Le français donne la forme ; un texte oublié ailleurs bloque la compilation |
 | `src/components/` | `layout` (bandeau, en-tête, pied), `sections` (accueil, carte), `motion` (film, rideau, révélations), `ui` |
@@ -70,7 +71,7 @@
 | « Réserver » appelle le restaurant, sans formulaire | Phoenicia n'est pas sur la plateforme de réservation. Le site est prêt : voir le README, partie Réservation |
 | Bouton « itinéraire » dans l'en-tête du téléphone | Appel et itinéraire restent à un geste, où que l'on soit |
 | Bouton « Mettre les animations en pause » visible au clavier seulement, à la deuxième touche Tab | Retiré du pied de page à la demande du client. Un moyen d'arrêter ce qui tourne seul reste nécessaire pour l'accessibilité |
-| Pas de mentions légales sur l'essai | Retirées à la demande du client. À remettre avant la mise en ligne : voir CONTENT_TO_CONFIRM.md, partie 5 |
+| Mentions légales sur une page à part, `/mentions-legales` | Le pied de page reste épuré, à la demande du client ; un lien discret y mène |
 | Pas de cadre « PHOTO · … » à la place des photos manquantes | Les plats sans photo s'affichent en texte, comme sur la carte imprimée. La liste est dans PHOTO_REQUEST.md |
 | Premier plat en grand dans certaines catégories | Les meilleures photos méritent plus qu'une vignette |
 | Photos et films gardés une semaine par les navigateurs, pas un an | Le nom du fichier ne change pas quand on remplace une photo |
@@ -82,7 +83,7 @@
 |---|---|
 | Types, style du code, compilation | Aucune erreur |
 | Tests unitaires | 35 sur 35 |
-| Tests dans un navigateur | 33 sur 33 : accessibilité (axe) en trois langues, table des signatures, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
+| Tests dans un navigateur | 34 sur 34 : accessibilité (axe) en trois langues, table des signatures, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
 | Contraste | 41 paires de couleurs, toutes conformes AA. Textes posés sur le film : 4,8 au minimum sur 20 images |
 | Captures en 390 × 844 et 1440 × 900 | 120 images : toutes les sections, trois langues. Aucun débordement, aucune erreur de console |
 | Table des signatures, refaite le 24 décembre | 84 mises en page, de 320 à 2560 px de large, en trois langues, et 165 fois un plat pointé : aucun nom sur un autre ni trop près du bord, hauteur stable. Contraste mesuré sur l'image, derrière chaque mot : 4,5 au minimum au repos, 5,4 quand un plat est pointé |
@@ -90,7 +91,7 @@
 | Jonctions des arcades | 288 mesurées, sur huit densités d'écran : aucun filet clair |
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
-| Version d'essai publiée chez Cloudflare | 32 tests passent sur l'adresse réelle (le 33e ne concerne que la version locale). Dans la minute qui suit une publication, Cloudflare peut encore répondre 404 sur un fichier de style ou de script : attendre avant de contrôler. 459 fichiers identiques à l'octet près |
+| Version d'essai publiée chez Cloudflare | 33 tests passent sur l'adresse réelle (le 34e ne concerne que la version locale). Dans la minute qui suit une publication, Cloudflare peut encore répondre 404 sur un fichier de style ou de script : attendre avant de contrôler. 459 fichiers identiques à l'octet près |
 | Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Version actuelle : accueil 94, 95, 97 · La Carte 96, 97, 98. Avant le titre sur la table : 96, 96, 97 · 96, 96, 97. Avant la table des signatures : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
 | Adresses absolues, compilé avec un domaine fictif | Page canonique, image de partage, plan du site et données structurées portent toutes ce domaine |
 | Réservation en ligne, avec un faux formulaire | Il remplace le numéro et prend sa hauteur, en trois langues |

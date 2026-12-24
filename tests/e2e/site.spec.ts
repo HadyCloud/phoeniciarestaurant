@@ -81,8 +81,25 @@ test("unknown page: 404 in the house voice, with a way back", async ({ page }) =
   await expect(page).toHaveURL(/\/carte$/);
 });
 
+test("legal notice: one tap from the foot of the page, with the company and the host, in three languages", async ({
+  page,
+  visit,
+}) => {
+  await page.goto("/");
+  await page.getByTestId("legal-link").click();
+  await expect(page).toHaveURL(/\/mentions-legales$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mentions légales");
+  for (const lang of ["fr", "en", "ar"]) {
+    await visit("/mentions-legales", lang);
+    const main = page.getByRole("main");
+    for (const fact of ["LINA", "RCS Lille Métropole 922 466 305", "FR82 922466305", "Cloudflare, Inc."])
+      await expect(main).toContainText(fact);
+    await expectNoA11yViolations(page);
+  }
+});
+
 test("search engines: canonical, share image, structured data, sitemap", async ({ page, request }) => {
-  for (const path of ["/", "/carte"]) {
+  for (const path of ["/", "/carte", "/mentions-legales"]) {
     await page.goto(path);
     const canonical = await page.locator("link[rel=canonical]").getAttribute("href");
     expect(new URL(canonical ?? "").pathname).toBe(path);
@@ -94,7 +111,7 @@ test("search engines: canonical, share image, structured data, sitemap", async (
     if (path === "/carte") expect(types).toContain("Menu");
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(2);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(3);
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: http");
   for (const icon of ["/favicon.ico", "/icon.svg", "/apple-touch-icon.png"])
     expect((await request.get(icon)).status()).toBe(200);
@@ -102,7 +119,7 @@ test("search engines: canonical, share image, structured data, sitemap", async (
 
 test("test addresses stay out of search engines, the real one does not", async ({ request }) => {
   test.skip(!!process.env.E2E_URL, "a published address answers to its own name only");
-  for (const path of ["/", "/carte"]) {
+  for (const path of ["/", "/carte", "/mentions-legales"]) {
     const tried = await request.get(path, { headers: { host: "phoenicia.essai.workers.dev" } });
     expect(tried.headers()["x-robots-tag"], path).toBe("noindex");
     const real = await request.get(path, { headers: { host: "phoenicia.example" } });
@@ -112,7 +129,7 @@ test("test addresses stay out of search engines, the real one does not", async (
 
 test("every link of the site leads somewhere", async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const path of ["/", "/carte"]) {
+  for (const path of ["/", "/carte", "/mentions-legales"]) {
     await page.goto(path);
     for (const href of await page
       .locator("a[href]")
@@ -131,7 +148,7 @@ test("every link of the site leads somewhere", async ({ page, request }) => {
       await expect(page.locator(`[id="${url.hash.slice(1)}"]`), href).toHaveCount(1);
     }
   }
-  for (const href of other) expect(href).toMatch(/^(https:\/\/|tel:\+33)/);
+  for (const href of other) expect(href).toMatch(/^(https:\/\/|tel:\+(33|16503198930))/);
   // The restaurant's old domain now redirects to a gambling site (docs/CONTENT_TO_CONFIRM.md).
   expect(other.filter((h) => /restaurant-phoenicia\.fr/.test(h))).toEqual([]);
 });

@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
-import { routes } from "@/i18n";
+import { type RouteKey, routes } from "@/i18n";
+
+const PRIORITY: Record<RouteKey, number> = { home: 1, carte: 0.8, legal: 0.1 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(routes).map((path) => ({
-    url: `${SITE_URL}${path}`,
+  return (Object.keys(routes) as RouteKey[]).map((key) => ({
+    url: `${SITE_URL}${routes[key]}`,
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : 0.8,
+    priority: PRIORITY[key],
   }));
 }

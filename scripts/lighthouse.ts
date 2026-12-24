@@ -17,6 +17,7 @@ mkdirSync(join(ROOT, "reports"), { recursive: true });
 for (const [name, path] of [
   ["accueil", "/"],
   ["carte", "/carte"],
+  ["mentions", "/mentions-legales"],
 ] as const) {
   const runs = Array.from({ length: Number(count) }, (_, i) => {
     const file = join(ROOT, `reports/lighthouse-${name}-${i + 1}.json`);

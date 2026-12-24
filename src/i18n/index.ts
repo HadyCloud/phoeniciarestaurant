@@ -26,5 +26,5 @@ export function getDictionary(lang: Lang): Dictionary {
   return dictionaries[lang];
 }
 
-export const routes = { home: "/", carte: "/carte" } as const;
+export const routes = { home: "/", carte: "/carte", legal: "/mentions-legales" } as const;
 export type RouteKey = keyof typeof routes;

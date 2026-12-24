@@ -1,6 +1,6 @@
 # Phoenicia
 
-Site du restaurant libanais Phoenicia, 9 place Philippe Lebon à Lille. Deux pages, trois langues (français, anglais, arabe), sans traceur.
+Site du restaurant libanais Phoenicia, 9 place Philippe Lebon à Lille. Deux pages et les mentions légales, trois langues (français, anglais, arabe), sans traceur.
 
 > **Avant la mise en ligne**, lire [docs/CONTENT_TO_CONFIRM.md](docs/CONTENT_TO_CONFIRM.md) : prix, horaires, mentions légales, et l'ancien nom de domaine, qui est détourné.
 
@@ -22,7 +22,7 @@ Le site s'ouvre sur http://localhost:3000.
 
 | Pour changer | Fichier |
 |---|---|
-| Horaires, jours fériés, téléphone, adresse, note Google, liens, société | `src/config/site.ts` |
+| Horaires, jours fériés, téléphone, adresse, note Google, liens, mentions légales | `src/config/site.ts` |
 | Plats, prix, catégories, plats de l'accueil | `src/content/menu.ts` |
 | Avis | `src/content/reviews.ts` |
 | Description et source des photos | `src/content/photos.ts` |

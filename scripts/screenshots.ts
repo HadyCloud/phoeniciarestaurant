@@ -32,6 +32,7 @@ const PAGES = [
       "bottom",
     ],
   },
+  { name: "mentions", path: "/mentions-legales", stops: ["top", "bottom"] },
   { name: "404", path: "/large", stops: ["top"] },
 ];
 

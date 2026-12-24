@@ -136,20 +136,23 @@ export const site = {
     source: "phoenicialille.com présente « Notre restaurant libanais » ; même gérant au registre",
   },
 
-  /** Not shown since 24/12/2026, at the client's request. The law asks for it before the real launch: CONTENT_TO_CONFIRM.md, part 5. */
+  /** Page /mentions-legales. Public registers, still to be confirmed by the restaurant: CONTENT_TO_CONFIRM.md, part 5. */
   legal: {
-    /** Company registered at the restaurant's address (annuaire-entreprises.data.gouv.fr, 23/12/2026). */
     company: "LINA",
     form: "SARL",
-    siren: "922 466 305",
     rcs: "RCS Lille Métropole 922 466 305",
-    /** Legally required, unknown. */
-    capital: null as string | null,
-    vat: null as string | null,
+    capital: 1000,
+    vat: "FR82 922466305",
+    /** Legally required. While null, the page says "the manager of the company", who holds the role by law. */
     publisher: null as string | null,
     confirmed: false,
-    source: "Annuaire des entreprises, 23/12/2026",
-    host: { name: "Cloudflare, Inc.", address: "101 Townsend St, San Francisco, CA 94107, USA" },
+    source:
+      "Annuaire des entreprises ; capital : BODACC A 20230045, annonce 1025, 05/03/2023 ; TVA : VIES, 24/12/2026",
+    host: {
+      name: "Cloudflare, Inc.",
+      address: "101 Townsend St, San Francisco, CA 94107, USA",
+      phone: { value: "+16503198930", display: "+1 650 319 8930" },
+    },
   },
 } as const;
 

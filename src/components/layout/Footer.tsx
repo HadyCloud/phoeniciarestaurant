@@ -37,10 +37,17 @@ export function Footer({ dict }: { dict: Dictionary }) {
               {sister.street}, {sister.city}
             </span>
           </p>
-          <p className="label mt-2.5 mb-6 text-muted sm:my-0">
-            <bdi dir="ltr">
+          <p className="label mt-2.5 mb-6 flex flex-wrap gap-x-6 text-muted sm:my-0">
+            <bdi dir="ltr" className="py-1.5">
               © {new Date().getFullYear()} {site.name} · {address.city}
             </bdi>
+            <TransitionLink
+              href={routes.legal}
+              className="py-1.5 transition-colors duration-500 hover:text-accent"
+              data-testid="legal-link"
+            >
+              {dict.legal.link}
+            </TransitionLink>
           </p>
           <a
             href={social.instagram}

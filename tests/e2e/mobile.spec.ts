@@ -21,7 +21,7 @@ test("phone: every link, the call and the way there are in the header, with no b
 for (const width of [320, 360, 390, 430, 768]) {
   test(`nothing overflows and every target is at least 44 px high at ${width}`, async ({ page, visit }) => {
     await page.setViewportSize({ width, height: 844 });
-    for (const path of ["/", "/carte"]) {
+    for (const path of ["/", "/carte", "/mentions-legales"]) {
       for (const lang of ["fr", "en", "ar"]) {
         await visit(path, lang);
         const { overflow, small, gap, cut } = await page.evaluate(() => ({

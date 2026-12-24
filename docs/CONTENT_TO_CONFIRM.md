@@ -76,17 +76,21 @@ Fichier : `src/config/site.ts`.
 
 ## 5. Mentions légales
 
-Fichier : `src/config/site.ts`, champ `legal`. Source : Annuaire des entreprises, 23/12/2026.
+Page `/mentions-legales`, liée en bas de toutes les pages. Fichier : `src/config/site.ts`, champ `legal`.
 
-**Rien n'est affiché** : la ligne a été retirée du pied de page le 24 décembre 2026, à la demande du client. La loi (LCEN) demande à tout site professionnel d'identifier son éditeur et son hébergeur : à remettre avant la mise en ligne définitive, dans le pied de page ou sur une page à part.
+| Affiché | Source |
+|---|---|
+| LINA, SARL, RCS Lille Métropole 922 466 305, siège 9 place Philippe Lebon | Annuaire des entreprises, 23/12/2026 |
+| Capital de 1 000 € | BODACC A n° 20230045, annonce 1025, 5 mars 2023 : l'achat par LINA du fonds de restauration de cette adresse |
+| TVA FR82 922466305 | Registre européen VIES, valide le 24/12/2026, au nom de SARL LINA |
+| Directeur de la publication : « Le gérant de la société » | Rôle tenu de droit par le représentant légal |
+| Cloudflare, Inc., adresse et téléphone | Pages officielles de Cloudflare |
 
-Relevé : LINA, SARL · RCS Lille Métropole 922 466 305 · hébergement Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.
-
-- [ ] LINA est-elle bien la société qui exploite le restaurant ? Elle est enregistrée à cette adresse.
-- [ ] Capital social, à afficher obligatoirement.
-- [ ] Numéro de TVA intracommunautaire. Le calcul donne `FR82 922466305` ; à vérifier sur une facture avant de l'afficher.
-- [ ] Nom du directeur de la publication, obligatoire. Le registre donne un gérant ; son nom n'est pas affiché tant que vous ne l'avez pas validé.
+- [ ] Nom du directeur de la publication : la loi demande un nom. À écrire dans `publisher` avec l'accord de la personne.
+- [ ] Adresse e-mail de contact : demandée aussi, et introuvable publiquement. L'ajouter à la page une fois connue.
+- [ ] Le capital est-il toujours de 1 000 € ?
 - [ ] L'hébergeur est Cloudflare. À corriger si le site est mis en ligne ailleurs.
+- [ ] Faire relire la page par la personne qui suit les questions juridiques du restaurant.
 
 ## 6. Droits sur les images et le logo
 

@@ -5,10 +5,11 @@ import { type Dictionary, type RouteKey, routes } from "@/i18n";
 const LOCALES: Record<string, string> = { fr: "fr_FR", en: "en_GB", ar: "ar_LB" };
 
 export function pageMetadata(dict: Dictionary, route: RouteKey): Metadata {
-  const { title, description } =
-    route === "carte"
-      ? { title: dict.meta.menuTitle, description: dict.meta.menuDescription }
-      : { title: dict.meta.title, description: dict.meta.description };
+  const { title, description } = {
+    home: { title: dict.meta.title, description: dict.meta.description },
+    carte: { title: dict.meta.menuTitle, description: dict.meta.menuDescription },
+    legal: { title: dict.legal.metaTitle, description: dict.legal.metaDescription },
+  }[route];
   const path = routes[route];
   return {
     title,
