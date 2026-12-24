@@ -75,19 +75,20 @@
 | Photos et films gardés une semaine par les navigateurs, pas un an | Le nom du fichier ne change pas quand on remplace une photo |
 | Film fait en partie de photos animées par un mouvement de caméra | Peu de vidéos publiques, et aucune image générée |
 
-## Contrôles du 23 décembre 2026
+## Contrôles des 23 et 24 décembre 2026
 
 | Contrôle | Résultat |
 |---|---|
 | Types, style du code, compilation | Aucune erreur |
 | Tests unitaires | 35 sur 35 |
-| Tests dans un navigateur | 29 sur 29 : accessibilité (axe) en trois langues, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
+| Tests dans un navigateur | 30 sur 30 : accessibilité (axe) en trois langues, damier des signatures, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
 | Contraste | 41 paires de couleurs, toutes conformes AA. Textes posés sur le film : 4,8 au minimum sur 20 images |
 | Captures en 390 × 844 et 1440 × 900 | 120 images : toutes les sections, trois langues. Aucun débordement, aucune erreur de console |
+| Damier des signatures, refait le 24 décembre | 78 mises en page, de 320 à 2560 px de large, en trois langues : cases carrées, photos jamais côte à côte, aucun texte trop près du bord, hauteur stable quand on pointe un plat |
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
-| Version d'essai publiée chez Cloudflare | 28 tests passent sur l'adresse réelle (le 29e ne concerne que la version locale). 459 fichiers identiques à l'octet près. Aucun échec sur 2 695 demandes ; dans la minute suivant la publication, deux erreurs isolées |
-| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Accueil 99, 99, 100 · La Carte 97, 99, 99 · accessibilité et bonnes pratiques : 100 · référencement 69, car l'essai est masqué de Google |
+| Version d'essai publiée chez Cloudflare | 29 tests passent sur l'adresse réelle (le 30e ne concerne que la version locale). 459 fichiers identiques à l'octet près. Aucun échec sur 2 695 demandes ; dans la minute suivant la publication, deux erreurs isolées |
+| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Le 24 décembre : accueil 97, 98, 97 · La Carte 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. Les deux jours, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
 | Adresses absolues, compilé avec un domaine fictif | Page canonique, image de partage, plan du site et données structurées portent toutes ce domaine |
 | Réservation en ligne, avec un faux formulaire | Il remplace le numéro et prend sa hauteur, en trois langues |
 | Lighthouse téléphone, servi comme chez Cloudflare (HTTP/2, brotli), 3 mesures | Accueil 97, 98, 97 · La Carte 97, 98, 99 |

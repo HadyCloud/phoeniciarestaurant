@@ -119,8 +119,10 @@ test("every link of the site leads somewhere", async ({ page, request }) => {
       .evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href)))
       seen.add(href);
   }
-  const own = [...seen].filter((h) => h.startsWith("http://localhost"));
-  const other = [...seen].filter((h) => !h.startsWith("http://localhost"));
+  const here = new URL(page.url()).origin;
+  const own = [...seen].filter((h) => new URL(h).origin === here);
+  const other = [...seen].filter((h) => new URL(h).origin !== here);
+  expect(own.length).toBeGreaterThan(2);
   for (const href of own) {
     const url = new URL(href);
     expect((await request.get(url.pathname)).status(), href).toBe(200);

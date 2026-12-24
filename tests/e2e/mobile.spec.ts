@@ -19,12 +19,11 @@ test("phone: every link, the call and the way there are in the header, with no b
 });
 
 for (const width of [320, 360, 390, 430, 768]) {
-  test(`nothing overflows and every target is at least 44 px high at ${width}`, async ({ page }) => {
+  test(`nothing overflows and every target is at least 44 px high at ${width}`, async ({ page, visit }) => {
     await page.setViewportSize({ width, height: 844 });
     for (const path of ["/", "/carte"]) {
       for (const lang of ["fr", "en", "ar"]) {
-        await page.context().addCookies([{ name: "lang", value: lang, url: "http://localhost" }]);
-        await page.goto(path);
+        await visit(path, lang);
         const { overflow, small, gap, cut } = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           // Text beyond the edges of the screen, or a word broken in two. The rows made to slide sideways are exempt.
@@ -68,13 +67,15 @@ for (const width of [320, 360, 390, 430, 768]) {
   });
 }
 
-test("phone: the five signatures form a checkerboard, the other way round in Arabic", async ({ page }) => {
+test("phone: the five signatures form a checkerboard, the other way round in Arabic", async ({
+  page,
+  visit,
+}) => {
   for (const [lang, first, second] of [
     ["fr", "left", "right"],
     ["ar", "right", "left"],
   ] as const) {
-    await page.context().addCookies([{ name: "lang", value: lang, url: "http://localhost" }]);
-    await page.goto("/");
+    await visit("/", lang);
     const dishes = page.getByTestId("signature");
     await expect(dishes).toHaveCount(5);
     for (const dish of await dishes.all()) await dish.scrollIntoViewIfNeeded();
@@ -84,10 +85,12 @@ test("phone: the five signatures form a checkerboard, the other way round in Ara
   }
 });
 
-test("phone: without motion, the page keeps the width of the screen and passes axe", async ({ page }) => {
+test("phone: without motion, the page keeps the width of the screen and passes axe", async ({
+  page,
+  visit,
+}) => {
   for (const lang of ["fr", "ar"]) {
-    await page.context().addCookies([{ name: "lang", value: lang, url: "http://localhost" }]);
-    await page.goto("/?motion=reduce");
+    await visit("/?motion=reduce", lang);
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
     expect(
       await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]),
