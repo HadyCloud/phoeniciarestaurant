@@ -71,7 +71,8 @@ for (const lang of ["fr", "en", "ar"]) {
       for (const dish of await page.getByTestId("signature").all()) {
         await dish.hover();
         await expect(dish.getByTestId("ingredients")).toBeVisible();
-        await read(`${width}, ${await dish.getAttribute("data-plat")} pointed at`);
+        const name = await dish.locator(".display").first().innerText();
+        await read(`${width}, ${name} pointed at`);
       }
     }
     expect(unreadable).toEqual([]);

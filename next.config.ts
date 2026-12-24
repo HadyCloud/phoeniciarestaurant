@@ -27,6 +27,12 @@ const config: NextConfig = {
         // File names stay the same when a photo or a film is replaced, so never "immutable".
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       },
+      {
+        // Photos sent from locabey.com: each one has its own name. Not version.json, next to them: the platform
+        // reads it to know that a new menu is online.
+        source: "/carte-photos/:file(.+\\.jpg)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };

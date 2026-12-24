@@ -39,11 +39,11 @@ Deux sources se contredisent. Le site n'affiche que les heures communes aux deux
 
 ## 3. Carte et prix
 
-Fichier : `src/content/menu.ts`.
+Fichier : `content/carte.json`, que le restaurateur peut aussi modifier depuis locabey.com.
 
 | Point | Ce qu'on sait | Affiché |
 |---|---|---|
-| Tous les prix | Carte imprimée de **mai 2024**. Les mêmes prix figuraient sur l'ancien site en mars 2025. Rien de plus récent. | Ces prix (`pricesConfirmed: false`) |
+| Tous les prix | Carte imprimée de **mai 2024**. Les mêmes prix figuraient sur l'ancien site en mars 2025. Rien de plus récent. | Ces prix |
 | Kafta burger libanais, chich taouk burger | Annoncés sur Instagram en octobre 2026, **sans prix** | « Prix sur place » |
 | Les cinq plats « signature » | Choix éditorial : assiette de mezzés, caviar de betteraves, Phoenicia mix, chawarma bœuf, mohalabia | Accueil et carte |
 | Mentions « végétarien » et « vegan » | Recopiées de la carte imprimée, sans ajout | Seulement là où la carte le dit |

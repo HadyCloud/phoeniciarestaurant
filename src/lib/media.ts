@@ -1,4 +1,8 @@
 import { type GeneratedImage, images } from "@/content/generated/images";
+import type { MenuItem } from "@/content/menu-schema";
+import { photoById } from "@/content/photos";
+import type { Lang } from "@/i18n";
+import { menuText } from "@/lib/format";
 
 export type ImageSet = GeneratedImage & { id: string };
 
@@ -18,6 +22,11 @@ export function fallbackSrc(img: ImageSet): string {
 
 export function squareSrcSet(id: string, ext: "avif" | "webp"): string {
   return [160, 320, 480].map((w) => `/images/${id}-sq-${w}.${ext} ${w}w`).join(", ");
+}
+
+/** What the photo of a dish shows. Nobody describes the ones sent from locabey.com: the name of the dish does. */
+export function dishAlt({ photo, name }: Pick<MenuItem, "photo" | "name">, lang: Lang): string {
+  return (typeof photo === "string" && photoById(photo)?.alt[lang]) || menuText(name, lang);
 }
 
 export function objectPosition(img: Pick<GeneratedImage, "focal">): string {

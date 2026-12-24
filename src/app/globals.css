@@ -308,7 +308,8 @@
 }
 
 /* Signature dishes: one long dark table. Each photo is an oval of light that fades into the dark, and "lighten" merges
-   the slates of two neighbours, so that no frame shows. A dish added without settings gets the plain oval. */
+   the slates of two neighbours, so that no frame shows. The settings go with our own photos: one sent by the
+   restaurateur, light or dark, gets the plain oval. */
 .tablee {
   --sens: 1;
   --mots: 36vw; /* the widest a name may get: beyond, a second line, rather than letters over a plate */
@@ -449,7 +450,8 @@
   [data-plat="sandwich-chawarma-boeuf"] .tablee-photo {
     --dehors: 21vw;
   }
-  [data-plat="mohalabia"] .tablee-photo {
+  [data-plat="mohalabia"] .tablee-photo,
+  .tablee-place:not([data-plat]) .tablee-photo {
     --dehors: 18vw;
     top: -2vw;
     width: 80vw;

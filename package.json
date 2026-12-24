@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-carte.ts && next build",
     "start": "next start",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/check-site-url.ts && opennextjs-cloudflare build && opennextjs-cloudflare deploy",

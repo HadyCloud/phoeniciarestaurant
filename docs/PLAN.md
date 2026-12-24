@@ -46,7 +46,8 @@
 | Dossier | Rôle |
 |---|---|
 | `src/config/site.ts` | Tous les faits : adresse, horaires, téléphone, note, mentions légales. Chaque fait incertain porte `confirmed: false` et sa source |
-| `src/content/` | Carte (contrôlée par un schéma Zod), avis, photos |
+| `content/carte.json` | La carte, modifiée par le restaurateur depuis locabey.com : voir le README |
+| `src/content/` | Lecture de la carte (contrôlée par un schéma Zod), avis, photos |
 | `src/i18n/` | Textes en français, anglais, arabe. Le français donne la forme ; un texte oublié ailleurs bloque la compilation |
 | `src/components/` | `layout` (bandeau, en-tête, pied), `sections` (accueil, carte), `motion` (film, rideau, révélations), `ui` |
 | `src/lib/` | Horaires et pastille d'ouverture, formats, référencement |
