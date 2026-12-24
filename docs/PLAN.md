@@ -89,10 +89,11 @@ La page `/essai` montre deux autres présentations des cinq signatures : la pile
 | Contraste | 41 paires de couleurs, toutes conformes AA. Textes posés sur le film : 4,8 au minimum sur 20 images |
 | Captures en 390 × 844 et 1440 × 900 | 120 images : toutes les sections, trois langues. Aucun débordement, aucune erreur de console |
 | Table des signatures, refaite le 24 décembre | 84 mises en page, de 320 à 2560 px de large, en trois langues, et 165 fois un plat pointé : aucun nom sur un autre ni trop près du bord, hauteur stable. Contraste mesuré sur l'image, derrière chaque mot : 4,5 au minimum au repos, 5,4 quand un plat est pointé |
+| Défilement, sur un téléphone simulé au processeur ralenti quatre fois | Une image toutes les 17 ms dans la table des signatures, comme dans les autres sections |
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
-| Version d'essai publiée chez Cloudflare | 29 tests passent sur l'adresse réelle (le 30e ne concerne que la version locale). 459 fichiers identiques à l'octet près. Aucun échec sur 2 695 demandes ; dans la minute suivant la publication, deux erreurs isolées |
-| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Le 24 décembre : accueil 97, 98, 97 · La Carte 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. Les deux jours, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
+| Version d'essai publiée chez Cloudflare | 32 tests passent sur l'adresse réelle (le 33e ne concerne que la version locale). L'un d'eux a d'abord attendu une page sans réponse, puis a réussi quatre fois de suite ; trente autres chargements de l'accueil ont tous abouti. 462 fichiers identiques à l'octet près |
+| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Avec la table des signatures : accueil 98, 97, 96 · La Carte 95, 98, 95. Avant, le 24 décembre : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
 | Adresses absolues, compilé avec un domaine fictif | Page canonique, image de partage, plan du site et données structurées portent toutes ce domaine |
 | Réservation en ligne, avec un faux formulaire | Il remplace le numéro et prend sa hauteur, en trois langues |
 | Lighthouse téléphone, servi comme chez Cloudflare (HTTP/2, brotli), 3 mesures | Accueil 97, 98, 97 · La Carte 97, 98, 99 |
