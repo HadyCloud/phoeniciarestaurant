@@ -1,6 +1,8 @@
 import { type Localized, type Menu, type MenuItem, menuSchema } from "./menu-schema.ts";
 
-const t = (fr: string, en: string, ar: string): Localized => ({ fr, en, ar });
+/** A quantity stays on the line of what it counts: "1 kebbé", "25 cl". */
+const tied = (text: string) => text.replace(/(^|\s)(\d+) (?=\p{L})/gu, "$1$2\u00a0");
+const t = (fr: string, en: string, ar: string): Localized => ({ fr: tied(fr), en: tied(en), ar: tied(ar) });
 
 /**
  * The menu, copied from the restaurant's printed menu (PDF, May 2024; same prices on its own site in March 2025).

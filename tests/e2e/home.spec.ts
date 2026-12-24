@@ -1,5 +1,6 @@
 import { telHref } from "../../src/config/site";
 import { expectNoA11yViolations } from "./axe";
+import { checkerboard } from "./checkerboard";
 import { expect, test } from "./fixtures";
 
 test("hero: the poster first, then the silent film", async ({ page }) => {
@@ -27,19 +28,26 @@ test("a computer gets the phone number of the booking section, a phone would cal
   await expect(page.getByTestId("reserve-phone")).toBeInViewport();
 });
 
-test("signatures: pointing or tabbing opens a panel, a click goes to the dish on the menu", async ({
+test("signatures: the photos part into a checkerboard, a dish unfolds its ingredients and leads to the menu", async ({
   page,
 }) => {
   await page.goto("/#signatures");
-  const panels = page.getByTestId("signature-panel");
-  await expect(panels).toHaveCount(5);
-  await panels.nth(2).hover();
-  await expect(panels.nth(2)).toHaveAttribute("data-open", "true");
-  const link = panels.nth(3).getByRole("link");
-  await link.focus();
-  await expect(panels.nth(3)).toHaveAttribute("data-open", "true");
-  const dish = (await link.getAttribute("href"))?.split("#")[1];
-  await link.press("Enter");
+  const dishes = page.getByTestId("signature");
+  await expect(dishes).toHaveCount(5);
+  await expect
+    .poll(() => dishes.evaluateAll(checkerboard))
+    .toEqual(["above", "below", "above", "below", "above"]);
+
+  const ingredients = (i: number) => dishes.nth(i).getByTestId("ingredients");
+  await expect(ingredients(2)).toBeHidden();
+  await dishes.nth(2).hover();
+  await expect(ingredients(2)).toBeVisible();
+
+  await dishes.nth(2).getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  await expect(ingredients(3)).toBeVisible();
+  const dish = (await dishes.nth(3).getByRole("link").getAttribute("href"))?.split("#")[1];
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`/carte#${dish}$`));
   await expect(page.locator(`#${dish}`)).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId("curtain")).toHaveCount(0);

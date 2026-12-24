@@ -54,11 +54,8 @@ export const en: Dictionary = {
   days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   signatures: {
-    eyebrow: "The signatures",
-    title: "Five dishes, *one port of call.*",
-    lead: "From mezze to orange blossom flan: a full tour of the menu.",
+    title: "Our five *signatures.*",
     all: "The full menu",
-    discover: "See it on the menu",
   },
   reviews: {
     eyebrow: "Google reviews",

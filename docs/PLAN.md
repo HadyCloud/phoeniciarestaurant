@@ -4,7 +4,7 @@
 
 **Le lieu.** Restaurant libanais de quartier, 9 place Philippe Lebon à Lille : comptoir de granit garni de mezzés, mur de briques, grande horloge aux chiffres romains, ampoules ambrées. On s'assied, on emporte, et on y vient le midi comme le soir.
 
-**Preset : MAISON.** Un vrai restaurant assis, une salle en brique et en bois, un service du soir et un logo classique en capitales romaines : c'est le terrain de MAISON. Sa structure reste entière (2 pages, vidéo plein écran avec le logo en H1, accordéon des signatures, avis sous une vidéo large, téléphone en grand, carte et fiche de visite). Tout le reste vient de Phoenicia.
+**Preset : MAISON.** Un vrai restaurant assis, une salle en brique et en bois, un service du soir et un logo classique en capitales romaines : c'est le terrain de MAISON. Sa structure est reprise (2 pages, vidéo plein écran avec le logo en H1, avis sous une vidéo large, téléphone en grand, carte et fiche de visite), sauf la présentation des cinq signatures. Tout le reste vient de Phoenicia.
 
 **Palette, relevée sur le logo, la carte imprimée et la salle**
 
@@ -18,9 +18,9 @@
 
 **Typographies, relevées sur la carte imprimée.** DM Serif Display pour les titres et les prix, italique pour la chute ; Josefin Sans pour les étiquettes et le texte. Ce sont les deux polices de leur carte. En arabe : Amiri et Noto Sans Arabic.
 
-**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte.
+**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte. Le damier du papier à carreaux qui garnit leurs paniers, pour les cinq signatures : les photos sont les cases sombres, les noms les cases claires.
 
-**Champ lexical.** Les Phéniciens : la mer, l'escale, l'alphabet.
+**Champ lexical.** Les Phéniciens : la mer, l'alphabet.
 
 **Pages et sections**
 
@@ -33,7 +33,7 @@
 | Section | Français | English | العربية |
 |---|---|---|---|
 | Hero (leur slogan) | Le vrai goût du Liban à Lille | The true taste of Lebanon in Lille | طعم لبنان الحقيقي في ليل |
-| Signatures | Cinq plats, *une seule escale.* | Five dishes, *one port of call.* | خمسة أطباق، *ومرسى واحد.* |
+| Signatures | Nos cinq *signatures.* | Our five *signatures.* | خمسة أطباق *بتوقيعنا.* |
 | Avis | Vos mots, *à la lettre.* | Your words, *to the letter.* | كلماتكم، *بالحرف الواحد.* |
 | Réserver | Un coup de fil, *une table.* | One phone call, *one table.* | مكالمة واحدة، *طاولة واحدة.* |
 | Infos | Place Philippe Lebon, *à Lille.* | Place Philippe Lebon, *Lille.* | ساحة فيليب لوبون، *في ليل.* |
@@ -64,6 +64,7 @@
 
 | Écart | Raison |
 |---|---|
+| Les cinq signatures en damier, au lieu de l'accordéon du modèle | Une présentation propre à Phoenicia. Les cinq photos arrivent sur une ligne, puis s'écartent. Sur ordinateur, les ingrédients se déplient quand on pointe un plat. Sur téléphone, les cinq plats se voient sans balayer |
 | Pas de note Google dans les données structurées (`aggregateRating`) | Google n'accepte pas qu'un commerce publie sa propre note, et peut pénaliser la page. La note reste visible sur le site |
 | Pas de balises `hreflang` | Elles demandent une adresse par langue. Ici la langue est dans un cookie |
 | « Réserver » appelle le restaurant, sans formulaire | Phoenicia n'est pas sur la plateforme de réservation. Le site est prêt : voir le README, partie Réservation |

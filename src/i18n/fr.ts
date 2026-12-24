@@ -53,11 +53,8 @@ export const fr = {
   days: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
   daysShort: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
   signatures: {
-    eyebrow: "Les signatures",
-    title: "Cinq plats, *une seule escale.*",
-    lead: "Des mezzés au flan à la fleur d'oranger : de quoi faire le tour de la carte.",
+    title: "Nos cinq *signatures.*",
     all: "Toute la carte",
-    discover: "Voir sur la carte",
   },
   reviews: {
     eyebrow: "Avis Google",

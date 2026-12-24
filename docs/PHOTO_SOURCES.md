@@ -30,8 +30,8 @@ Tableau écrit par `pnpm assets:docs` à partir de `src/content/photos.ts`. La t
 | `photos/plats/chankliche.jpg` | La Carte : Chankliche | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
 | `photos/plats/assiette-chawarma-viande.jpg` | La Carte : Chawarma viande | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
 | `photos/plats/assiette-chawarma-poulet.jpg` | La Carte : Chawarma poulet | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
-| `photos/plats/assiette-chich-taouk.jpg` | La Carte : Chich taouk, 2 brochettes | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
-| `photos/plats/assiette-kafta.jpg` | La Carte : Kafta, 2 brochettes | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
+| `photos/plats/assiette-chich-taouk.jpg` | La Carte : Chich taouk, 2 brochettes | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
+| `photos/plats/assiette-kafta.jpg` | La Carte : Kafta, 2 brochettes | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
 | `photos/plats/sandwich-chawarma-poulet.jpg` | La Carte : Chawarma poulet | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
 | `photos/plats/sandwich-chich-taouk.jpg` | La Carte : Chich taouk | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |
 | `photos/plats/sandwich-kafta.jpg` | La Carte : Kafta | 2200 × 1760 | Photo de la page Uber Eats du restaurant, 550 × 440, agrandie ×4 en local |

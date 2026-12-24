@@ -80,8 +80,6 @@
     --container: 82.5rem;
     /* Vertical padding of a band */
     --band: clamp(3.25rem, 6vw, 4rem);
-    /* Outlined 01–05 above each signature photo */
-    --num: clamp(3.25rem, 6.2vw, 6.5rem);
   }
 
   @media (min-width: 64rem) {
@@ -177,14 +175,6 @@
       linear-gradient(to bottom, rgb(13 11 9 / 0.14) 42%, rgb(13 11 9 / 0.55) 68%, rgb(13 11 9 / 0.9));
   }
 
-  /* Outlined serif index (01–05) */
-  .index-outline {
-    font-family: var(--font-display);
-    color: transparent;
-    -webkit-text-stroke: 1px var(--accent);
-    line-height: 0.8;
-  }
-
   .tabular {
     font-variant-numeric: tabular-nums;
   }
@@ -265,6 +255,7 @@
   --accent: var(--color-or-light);
   --ornament: var(--color-or-light);
 }
+.damier-plat:is(:hover, :focus-visible),
 .theme-charbon {
   --metal: var(--metal-clair);
   --surface: var(--color-charbon);
@@ -301,6 +292,41 @@
   from {
     background-image: none;
   }
+}
+
+/* Signature dishes: a checkerboard, like the paper in the restaurant's baskets. The five photos arrive in one line,
+   each half over its name, then part. --vers is 1 for a photo before its name, -1 for a photo after it. */
+.damier-photo {
+  --pas: calc(var(--vers) * 50%);
+  transform: translateX(calc(var(--pas) * var(--sens, 1)));
+  transition: transform 1.2s var(--ease-house);
+}
+[dir="rtl"] .damier-photo {
+  --sens: -1;
+}
+@media (min-width: 64rem) {
+  .damier-photo {
+    transform: translateY(var(--pas));
+  }
+}
+/* Keyboard: the ring goes around both squares, over the photo. */
+.damier-plat:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 3;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+/* The tip that ties a photo to its name comes last. */
+.damier-pointe {
+  transform: scale(0);
+  transition:
+    transform 0.5s var(--ease-house) 0.75s,
+    background-color 0.5s var(--ease-house);
+}
+[data-seen] :is(.damier-photo, .damier-pointe) {
+  transform: none;
 }
 
 /* The black paper of the printed menu: a fine, slightly fibrous grain over the band's own colour. */

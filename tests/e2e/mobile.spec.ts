@@ -1,5 +1,6 @@
 import { telHref } from "../../src/config/site";
 import { expectNoA11yViolations } from "./axe";
+import { checkerboard } from "./checkerboard";
 import { expect, test } from "./fixtures";
 
 test("phone: every link, the call and the way there are in the header, with no burger", async ({ page }) => {
@@ -30,10 +31,8 @@ for (const width of [320, 360, 390, 430, 768]) {
           cut: [...document.querySelectorAll("h1, h2, h3, h4, p, a, button, td, th, li, span, em")]
             .filter(
               (e) =>
-                e.checkVisibility() &&
-                !e.closest(".marquee, .ticker, .snap-x, [data-testid=menu-tabs], .sr-only"),
+                e.checkVisibility() && !e.closest(".marquee, .ticker, [data-testid=menu-tabs], .sr-only"),
             )
-            .filter((e) => !e.closest("[data-testid=signature-panel]"))
             .flatMap((e) =>
               [...e.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()),
             )
@@ -68,6 +67,22 @@ for (const width of [320, 360, 390, 430, 768]) {
     }
   });
 }
+
+test("phone: the five signatures form a checkerboard, the other way round in Arabic", async ({ page }) => {
+  for (const [lang, first, second] of [
+    ["fr", "left", "right"],
+    ["ar", "right", "left"],
+  ] as const) {
+    await page.context().addCookies([{ name: "lang", value: lang, url: "http://localhost" }]);
+    await page.goto("/");
+    const dishes = page.getByTestId("signature");
+    await expect(dishes).toHaveCount(5);
+    for (const dish of await dishes.all()) await dish.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => dishes.evaluateAll(checkerboard), { message: lang })
+      .toEqual([first, second, first, second, first]);
+  }
+});
 
 test("phone: without motion, the page keeps the width of the screen and passes axe", async ({ page }) => {
   for (const lang of ["fr", "ar"]) {
