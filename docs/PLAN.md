@@ -91,7 +91,7 @@
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
 | Version d'essai publiée chez Cloudflare | 32 tests passent sur l'adresse réelle (le 33e ne concerne que la version locale). Dans la minute qui suit une publication, Cloudflare peut encore répondre 404 sur un fichier de style ou de script : attendre avant de contrôler. 459 fichiers identiques à l'octet près |
-| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Version actuelle : accueil 96, 96, 97 · La Carte 96, 96, 97. Avant la table des signatures : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
+| Lighthouse téléphone, sur l'adresse publiée, 3 mesures | Version actuelle : accueil 94, 95, 97 · La Carte 96, 97, 98. Avant le titre sur la table : 96, 96, 97 · 96, 96, 97. Avant la table des signatures : 97, 98, 97 · 95, 97, 97. Le 23 : 99, 99, 100 · 97, 99, 99. À chaque fois, accessibilité et bonnes pratiques à 100, et référencement à 69 car l'essai est masqué de Google |
 | Adresses absolues, compilé avec un domaine fictif | Page canonique, image de partage, plan du site et données structurées portent toutes ce domaine |
 | Réservation en ligne, avec un faux formulaire | Il remplace le numéro et prend sa hauteur, en trois langues |
 | Lighthouse téléphone, servi comme chez Cloudflare (HTTP/2, brotli), 3 mesures | Accueil 97, 98, 97 · La Carte 97, 98, 99 |
