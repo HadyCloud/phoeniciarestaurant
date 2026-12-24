@@ -18,7 +18,7 @@
 
 **Typographies, relevées sur la carte imprimée.** DM Serif Display pour les titres et les prix, italique pour la chute ; Josefin Sans pour les étiquettes et le texte. Ce sont les deux polices de leur carte. En arabe : Amiri et Noto Sans Arabic.
 
-**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte. Le damier du papier à carreaux qui garnit leurs paniers, pour les cinq signatures : les photos sont les cases sombres, les noms les cases claires.
+**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte. L'ardoise noire de leurs photos de plats, pour les cinq signatures : une seule longue table, d'où les assiettes sortent de l'ombre.
 
 **Champ lexical.** Les Phéniciens : la mer, l'alphabet.
 
@@ -64,7 +64,7 @@
 
 | Écart | Raison |
 |---|---|
-| Les cinq signatures en damier, au lieu de l'accordéon du modèle | Une présentation propre à Phoenicia. Les cinq photos arrivent sur une ligne, puis s'écartent. Sur ordinateur, les ingrédients se déplient quand on pointe un plat. Sur téléphone, les cinq plats se voient sans balayer |
+| Les cinq signatures sur une longue table sombre, au lieu de l'accordéon du modèle | Une présentation propre à Phoenicia. Les photos n'ont plus de cadre : leur fond d'ardoise se fond dans le noir. Les plats s'allument l'un après l'autre ; sur ordinateur, la lumière suit celui qu'on pointe et ses ingrédients se déplient. Sur téléphone, les cinq plats se voient sans balayer |
 | Pas de note Google dans les données structurées (`aggregateRating`) | Google n'accepte pas qu'un commerce publie sa propre note, et peut pénaliser la page. La note reste visible sur le site |
 | Pas de balises `hreflang` | Elles demandent une adresse par langue. Ici la langue est dans un cookie |
 | « Réserver » appelle le restaurant, sans formulaire | Phoenicia n'est pas sur la plateforme de réservation. Le site est prêt : voir le README, partie Réservation |
@@ -75,16 +75,20 @@
 | Photos et films gardés une semaine par les navigateurs, pas un an | Le nom du fichier ne change pas quand on remplace une photo |
 | Film fait en partie de photos animées par un mouvement de caméra | Peu de vidéos publiques, et aucune image générée |
 
+## En attente d'un choix
+
+La page `/essai` montre deux autres présentations des cinq signatures : la pile et la liste. Elle n'existe que sur une adresse d'essai, aucun lien n'y mène et Google ne la voit pas. Une fois le choix fait, supprimer `src/app/essai/` et `src/components/sections/home/essai/`.
+
 ## Contrôles des 23 et 24 décembre 2026
 
 | Contrôle | Résultat |
 |---|---|
 | Types, style du code, compilation | Aucune erreur |
 | Tests unitaires | 35 sur 35 |
-| Tests dans un navigateur | 30 sur 30 : accessibilité (axe) en trois langues, damier des signatures, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
+| Tests dans un navigateur | 33 sur 33 : accessibilité (axe) en trois langues, table des signatures, liens, clavier, 404, données structurées, plan et repli, film, animations réduites, écrans de 320 à 768 px, adresses d'essai masquées de Google |
 | Contraste | 41 paires de couleurs, toutes conformes AA. Textes posés sur le film : 4,8 au minimum sur 20 images |
 | Captures en 390 × 844 et 1440 × 900 | 120 images : toutes les sections, trois langues. Aucun débordement, aucune erreur de console |
-| Damier des signatures, refait le 24 décembre | 78 mises en page, de 320 à 2560 px de large, en trois langues : cases carrées, photos jamais côte à côte, aucun texte trop près du bord, hauteur stable quand on pointe un plat |
+| Table des signatures, refaite le 24 décembre | 84 mises en page, de 320 à 2560 px de large, en trois langues, et 165 fois un plat pointé : aucun nom sur un autre ni trop près du bord, hauteur stable. Contraste mesuré sur l'image, derrière chaque mot : 4,5 au minimum au repos, 5,4 quand un plat est pointé |
 | Pastille d'ouverture | Dix moments simulés : ouvert, ferme bientôt, fermé, demain, 24 et 25 décembre, lundi soir |
 | Version Cloudflare (OpenNext), lancée en local dans le moteur de Cloudflare | Tous les tests passent. En-têtes de sécurité et de cache corrects |
 | Version d'essai publiée chez Cloudflare | 29 tests passent sur l'adresse réelle (le 30e ne concerne que la version locale). 459 fichiers identiques à l'octet près. Aucun échec sur 2 695 demandes ; dans la minute suivant la publication, deux erreurs isolées |

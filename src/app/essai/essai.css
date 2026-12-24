@@ -1,0 +1,213 @@
+/* B · La pile ------------------------------------------------------------------------------------------------- */
+.pile {
+  --bande: 3rem; /* what stays in sight of a covered sheet: its name and its price */
+  --feston: 1rem;
+  --haut: min(calc(100svh - var(--header-h)), 44rem);
+}
+@media (min-width: 64rem) {
+  .pile {
+    --bande: 4.5rem;
+    --feston: 1.5rem;
+    --haut: min(calc(100svh - var(--header-h)), 50rem);
+  }
+}
+.pile-feuille {
+  position: relative;
+  background: var(--fond);
+  color: var(--encre);
+}
+.pile-feuille:nth-child(1) {
+  --fond: var(--color-paper-deep);
+  --encre: var(--color-charbon);
+}
+.pile-feuille:nth-child(2) {
+  --fond: var(--color-sable);
+  --encre: var(--color-charbon);
+}
+.pile-feuille:nth-child(3) {
+  --fond: var(--color-or);
+  --encre: var(--color-charbon);
+}
+.pile-feuille:nth-child(4) {
+  --fond: var(--color-brique);
+  --encre: var(--color-paper);
+}
+.pile-feuille:nth-child(5) {
+  --fond: var(--color-charbon);
+  --encre: var(--color-creme);
+}
+.pile-bord {
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--feston);
+  margin-bottom: -1px;
+  color: var(--fond);
+  -webkit-mask-size: calc(var(--feston) * 2) calc(var(--feston) + 1px);
+  mask-size: calc(var(--feston) * 2) calc(var(--feston) + 1px);
+}
+.pile-plat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pile-tete {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: calc(var(--bande) - var(--feston));
+}
+.pile-corps {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  gap: 0.875rem;
+  grid-template-rows: auto 1fr;
+  padding-block: var(--feston) 1.25rem;
+}
+.pile-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+.pile-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (max-width: 63.99rem) {
+  .pile-photo {
+    min-height: 58vw;
+  }
+}
+@media (min-width: 64rem) {
+  .pile-corps {
+    grid-template-columns: 1fr 1.55fr;
+    grid-template-rows: 1fr;
+    gap: 4rem;
+    padding-block: var(--feston) 2.5rem;
+  }
+  .pile-photo {
+    min-height: 18rem;
+    border-radius: 1.75rem;
+  }
+}
+/* The sheets only settle on one another when the screen is tall enough to show the five names and a photo. */
+@media (min-height: 38rem) {
+  .pile-feuille {
+    position: sticky;
+    top: calc(var(--header-h) + var(--i) * var(--bande));
+    height: calc(var(--haut) - var(--i) * var(--bande));
+  }
+  .pile-photo {
+    min-height: 0;
+  }
+}
+
+/* C · La liste ------------------------------------------------------------------------------------------------ */
+.liste-photos {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+}
+.liste-cadre {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.95s var(--ease-house);
+}
+.liste-cadre[data-state="past"] {
+  clip-path: inset(0);
+}
+.liste-cadre[data-state="on"] {
+  clip-path: inset(0);
+}
+.liste-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.liste-photo img {
+  transition: scale 1.4s var(--ease-house);
+}
+.liste-plat {
+  display: block;
+  border-top: 1px solid var(--rule);
+}
+.liste-noms li:last-child .liste-plat {
+  border-bottom: 1px solid var(--rule);
+}
+.liste-detail {
+  display: grid;
+}
+.liste-detail > span {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 63.99rem) {
+  .liste-photos {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+    margin-top: 2rem;
+    height: 72vw;
+    max-height: 42svh;
+  }
+  .liste-noms {
+    padding-inline: var(--gutter);
+  }
+  .liste-plat {
+    padding-block: 1.75rem 2.75rem;
+    min-height: 26svh;
+  }
+  .liste-noms li:first-child .liste-plat {
+    border-top: 0;
+  }
+  .liste-nom {
+    font-size: 2.125rem;
+    line-height: 1.05;
+  }
+}
+@media (min-width: 64rem) {
+  .liste-grille {
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 5rem;
+    margin-top: 3.5rem;
+  }
+  .liste-photos {
+    order: 1;
+    border-radius: 2rem;
+    aspect-ratio: 1;
+  }
+  .liste-noms {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .liste-plat {
+    padding-block: 1.35rem;
+  }
+  .liste-nom {
+    font-size: clamp(2.25rem, 3.9vw, 3.75rem);
+    line-height: 1;
+    transition: color 0.5s var(--ease-house);
+  }
+  .liste-noms li:not([data-active]) .liste-nom {
+    color: color-mix(in srgb, var(--fg) 58%, var(--surface));
+  }
+  .liste-detail {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s var(--ease-house),
+      opacity 0.6s var(--ease-house);
+  }
+  .liste-noms li[data-active] .liste-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}

@@ -21,7 +21,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
   ].filter(Boolean);
   return (
     <footer className="theme-nuit papier-noir relative bg-surface text-fg">
-      <Arcade className="absolute inset-x-0 bottom-full text-charbon-deep" />
+      <Arcade className="absolute inset-x-0 bottom-full -mb-px text-charbon-deep" />
       <div className="container-x pt-14 pb-8 lg:pt-20">
         <div className="flex flex-col items-start gap-10 sm:flex-row sm:items-end sm:justify-between">
           <TransitionLink href={routes.home} aria-label={dict.a11y.home}>

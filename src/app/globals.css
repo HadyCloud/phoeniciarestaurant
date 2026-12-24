@@ -255,7 +255,6 @@
   --accent: var(--color-or-light);
   --ornament: var(--color-or-light);
 }
-.damier-plat:is(:hover, :focus-visible),
 .theme-charbon {
   --metal: var(--metal-clair);
   --surface: var(--color-charbon);
@@ -277,14 +276,15 @@
   --ornament: var(--color-or);
 }
 
-/* Row of pointed arches: the next band's colour rises into this one (set the colour with text-*). */
+/* Row of pointed arches: the next band's colour rises into this one (set the colour with text-*). The drawing is 1 px
+   taller than its box: between two pixels, its solid base would come back as a thin line above the points. */
 .arcade {
   height: 1.5rem;
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
-    repeat-x center bottom / 3rem 1.5rem;
+    repeat-x center bottom / 3rem calc(1.5rem + 1px);
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
-    repeat-x center bottom / 3rem 1.5rem;
+    repeat-x center bottom / 3rem calc(1.5rem + 1px);
 }
 
 /* The two textures are SVG filters, slow to draw on a phone: they come in just after the first paint. */
@@ -294,39 +294,259 @@
   }
 }
 
-/* Signature dishes: a checkerboard, like the paper in the restaurant's baskets. The five photos arrive in one line,
-   each half over its name, then part. --vers is 1 for a photo before its name, -1 for a photo after it. */
-.damier-photo {
-  --pas: calc(var(--vers) * 50%);
-  transform: translateX(calc(var(--pas) * var(--sens, 1)));
-  transition: transform 1.2s var(--ease-house);
+/* Signature dishes: one long dark table. Each photo is an oval of light that fades into the dark, and "lighten" merges
+   the slates of two neighbours, so that no frame shows. A dish added without settings gets the plain oval. */
+.tablee {
+  --sens: 1;
+  --mots: 36vw; /* the widest a name may get: beyond, a second line, rather than letters over a plate */
+  --nom: clamp(1.375rem, 7.2vw, 2.5rem);
+  --prix: clamp(1.125rem, 5.6vw, 1.875rem);
+  isolation: isolate;
+  overflow: clip;
 }
-[dir="rtl"] .damier-photo {
+[dir="rtl"] .tablee {
   --sens: -1;
 }
-@media (min-width: 64rem) {
-  .damier-photo {
-    transform: translateY(var(--pas));
+.tablee-plat {
+  position: relative;
+  display: block;
+  height: 100%;
+  outline-offset: -0.5rem;
+}
+.tablee-photo {
+  /* Centre of the oval, half-width and half-height in % of the photo; share of it that is fully lit. */
+  --x: 50%;
+  --y: 50%;
+  --rx: 50%;
+  --ry: 50%;
+  --plein: 0.58;
+  --fondu: calc(1 - var(--plein));
+  --ovale: radial-gradient(
+    ellipse var(--rx) var(--ry) at var(--x) var(--y),
+    #000 calc(var(--plein) * 100%),
+    rgb(0 0 0 / 0.84) calc((var(--plein) + var(--fondu) * 0.25) * 100%),
+    rgb(0 0 0 / 0.5) calc((var(--plein) + var(--fondu) * 0.5) * 100%),
+    rgb(0 0 0 / 0.16) calc((var(--plein) + var(--fondu) * 0.75) * 100%),
+    transparent
+  );
+  --bords-x: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  --bords-y: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  /* Straight shadows along the edges of a plate, or over a corner the photo cuts off. */
+  --coupe: linear-gradient(#000, #000);
+  position: absolute;
+  aspect-ratio: 5 / 4;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: var(--ovale), var(--bords-x), var(--bords-y), var(--coupe);
+  mask-image: var(--ovale), var(--bords-x), var(--bords-y), var(--coupe);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* The light follows the plate; the slate, lit differently in each photo, is evened out. */
+[data-plat="assiette-mezzes"] .tablee-photo {
+  --x: 56%;
+  --rx: 54%;
+  --ry: 57%;
+  --coupe: linear-gradient(336deg, transparent 9%, #000 18%);
+  filter: brightness(0.94) contrast(1.1);
+}
+[data-plat="caviar-betteraves"] .tablee-photo {
+  --x: 46%;
+  --y: 51%;
+  --rx: 47%;
+  --plein: 0.8;
+}
+[data-plat="phoenicia-mix"] .tablee-photo {
+  --x: 53%;
+  --y: 46%;
+  --rx: 56%;
+  --ry: 56%;
+  --plein: 0.66;
+  --coupe:
+    linear-gradient(49deg, transparent 26%, rgb(0 0 0 / 0.4) 31%, #000 36%),
+    linear-gradient(324deg, transparent 16%, rgb(0 0 0 / 0.4) 21%, #000 26%);
+  filter: brightness(0.92) contrast(1.12);
+}
+[data-plat="sandwich-chawarma-boeuf"] .tablee-photo {
+  --x: 44%;
+  --y: 51%;
+  --rx: 49%;
+  --ry: 52%;
+  --plein: 0.5;
+}
+[data-plat="mohalabia"] .tablee-photo {
+  --rx: 72%;
+  --ry: 74%;
+  --plein: 0.74;
+  --coupe: linear-gradient(59deg, transparent 5%, rgb(0 0 0 / 0.5) 15%, #000 27%);
+  filter: brightness(0.95);
+}
+/* The lamps come on one after the other, then the light follows the dish pointed at. */
+.tablee-lampe {
+  display: block;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+[data-seen] .tablee-lampe {
+  opacity: 1;
+}
+.tablee-lampe picture {
+  height: 100%;
+  background: none;
+  transition:
+    filter 0.9s var(--ease-house),
+    scale 1.4s var(--ease-house);
+}
+.tablee-lampe img {
+  background: none !important;
+}
+.tablee-nom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+.tablee-detail {
+  display: none;
+}
+/* Phone: a dish per line, photo and name changing sides. --dehors: how far the photo leaves the screen. */
+@media (max-width: 47.99rem) {
+  .tablee-liste {
+    padding-top: 1.5rem;
+  }
+  .tablee-place {
+    height: 60vw;
+  }
+  [dir="ltr"] [data-plat="phoenicia-mix"] {
+    --mots: 46vw;
+  }
+  .tablee-photo {
+    --dehors: 14vw;
+    top: -5vw;
+    width: 88vw;
+    inset-inline-end: calc(var(--dehors) * -1);
+  }
+  .tablee-place:nth-child(even) .tablee-photo {
+    inset-inline: calc(var(--dehors) * -1) auto;
+  }
+  [data-plat="assiette-mezzes"] .tablee-photo,
+  [data-plat="phoenicia-mix"] .tablee-photo {
+    --dehors: 17vw;
+  }
+  [data-plat="sandwich-chawarma-boeuf"] .tablee-photo {
+    --dehors: 21vw;
+  }
+  [data-plat="mohalabia"] .tablee-photo {
+    --dehors: 18vw;
+    top: -2vw;
+    width: 80vw;
+  }
+  [dir="rtl"] [data-plat="caviar-betteraves"] .tablee-photo {
+    --dehors: 21vw;
+  }
+  [dir="rtl"] [data-plat="phoenicia-mix"] .tablee-photo {
+    --dehors: 24vw;
+  }
+  [dir="rtl"] [data-plat="sandwich-chawarma-boeuf"] .tablee-photo {
+    --dehors: 14vw;
+  }
+  .tablee-nom {
+    height: 100%;
+    justify-content: flex-end;
+    padding: 0 var(--gutter) 1.75rem;
+  }
+  .tablee-place:nth-child(even) .tablee-nom {
+    align-items: flex-end;
+    text-align: end;
   }
 }
-/* Keyboard: the ring goes around both squares, over the photo. */
-.damier-plat:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  z-index: 3;
-  border: 2px solid var(--accent);
-  pointer-events: none;
+/* From a tablet up: five places side by side, plates laid on both sides of the table, names across from them.
+   --u is 1 % of the width, up to 1920 px: photos, names and height grow together. */
+@media (min-width: 48rem) {
+  .tablee {
+    --u: min(1vw, 1.2rem);
+    --mots: calc(var(--u) * 15);
+    --nom: clamp(1.25rem, calc(var(--u) * 2.3), 2.75rem);
+    --prix: clamp(1.125rem, calc(var(--u) * 1.5), 1.75rem);
+  }
+  .tablee-liste {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--u) * 46);
+    max-width: 120rem;
+    margin-inline: auto;
+  }
+  .tablee-photo {
+    --taille: 33;
+    --decale: 0;
+    top: var(--u);
+    left: calc(50% + var(--u) * var(--decale) * var(--sens));
+    width: calc(var(--u) * var(--taille));
+    translate: -50% 0;
+  }
+  .tablee-place:nth-child(even) .tablee-photo {
+    top: auto;
+    bottom: var(--u);
+  }
+  [data-plat="sandwich-chawarma-boeuf"] .tablee-photo {
+    --taille: 32;
+    --decale: 1;
+  }
+  [data-plat="mohalabia"] .tablee-photo {
+    --taille: 31;
+    --decale: 1.6;
+    margin-top: calc(var(--u) * 1.4);
+  }
+  [dir="rtl"] [data-plat="caviar-betteraves"] .tablee-photo {
+    --decale: -2.6;
+  }
+  .tablee-nom {
+    position: absolute;
+    inset: auto 0 calc(var(--u) * 2.6);
+    align-items: center;
+    padding-inline: var(--u);
+    text-align: center;
+  }
+  .tablee-place:nth-child(even) .tablee-nom {
+    inset: calc(var(--u) * 2.6) 0 auto;
+  }
+  .tablee-place:nth-child(2) .tablee-lampe {
+    transition-delay: 0.18s;
+  }
+  .tablee-place:nth-child(3) .tablee-lampe {
+    transition-delay: 0.36s;
+  }
+  .tablee-place:nth-child(4) .tablee-lampe {
+    transition-delay: 0.54s;
+  }
+  .tablee-place:nth-child(5) .tablee-lampe {
+    transition-delay: 0.72s;
+  }
 }
-/* The tip that ties a photo to its name comes last. */
-.damier-pointe {
-  transform: scale(0);
-  transition:
-    transform 0.5s var(--ease-house) 0.75s,
-    background-color 0.5s var(--ease-house);
-}
-[data-seen] :is(.damier-photo, .damier-pointe) {
-  transform: none;
+/* Pointing at a dish, or reaching it with the keyboard, unfolds its ingredients and dims the others.
+   On a small computer the table gets a little higher, so that five lines of ingredients stay clear of the plate. */
+@media (min-width: 64rem) {
+  .tablee-liste {
+    height: max(calc(var(--u) * 46), calc(var(--u) * 28 + 13rem));
+  }
+  .tablee-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s var(--ease-house),
+      opacity 0.6s var(--ease-house);
+  }
+  .tablee-plat:is(:hover, :focus-visible) .tablee-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .tablee:has(.tablee-plat:is(:hover, :focus-visible)) .tablee-plat:not(:hover, :focus-visible) picture {
+    filter: brightness(0.3) saturate(0.7);
+  }
+  .tablee-plat:is(:hover, :focus-visible) picture {
+    scale: 1.05;
+  }
 }
 
 /* The black paper of the printed menu: a fine, slightly fibrous grain over the band's own colour. */

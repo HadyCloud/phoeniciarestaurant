@@ -1,7 +1,7 @@
 import { telHref } from "../../src/config/site";
 import { expectNoA11yViolations } from "./axe";
-import { checkerboard } from "./checkerboard";
 import { expect, test } from "./fixtures";
+import { places } from "./table";
 
 test("phone: every link, the call and the way there are in the header, with no burger", async ({ page }) => {
   await page.goto("/");
@@ -67,7 +67,7 @@ for (const width of [320, 360, 390, 430, 768]) {
   });
 }
 
-test("phone: the five signatures form a checkerboard, the other way round in Arabic", async ({
+test("phone: the five plates change sides from one line to the next, the other way round in Arabic", async ({
   page,
   visit,
 }) => {
@@ -80,7 +80,7 @@ test("phone: the five signatures form a checkerboard, the other way round in Ara
     await expect(dishes).toHaveCount(5);
     for (const dish of await dishes.all()) await dish.scrollIntoViewIfNeeded();
     await expect
-      .poll(() => dishes.evaluateAll(checkerboard), { message: lang })
+      .poll(() => dishes.evaluateAll(places), { message: lang })
       .toEqual([first, second, first, second, first]);
   }
 });

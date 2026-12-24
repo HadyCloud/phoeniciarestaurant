@@ -28,6 +28,7 @@ Le site s'ouvre sur http://localhost:3000.
 | Description et source des photos | `src/content/photos.ts` |
 | Textes du site | `src/i18n/fr.ts`, `en.ts`, `ar.ts` |
 | Couleurs, espacements, bandes | `src/app/globals.css` |
+| Lumière autour des cinq plats de l'accueil | `src/app/globals.css`, blocs `[data-plat="…"]`. Un nouveau plat reçoit un ovale simple, à régler si besoin |
 
 Chaque fait n'est écrit qu'à un seul endroit. La pastille « Ouvert », le tableau des horaires, le pied de page et les données pour Google en découlent. `pnpm test` signale un oubli : traduction manquante, photo inconnue, prix invalide.
 

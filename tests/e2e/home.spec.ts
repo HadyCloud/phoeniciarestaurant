@@ -1,7 +1,7 @@
 import { telHref } from "../../src/config/site";
 import { expectNoA11yViolations } from "./axe";
-import { checkerboard } from "./checkerboard";
 import { expect, test } from "./fixtures";
+import { contrasts, places } from "./table";
 
 test("hero: the poster first, then the silent film", async ({ page }) => {
   await page.goto("/");
@@ -28,15 +28,13 @@ test("a computer gets the phone number of the booking section, a phone would cal
   await expect(page.getByTestId("reserve-phone")).toBeInViewport();
 });
 
-test("signatures: the photos part into a checkerboard, a dish unfolds its ingredients and leads to the menu", async ({
+test("signatures: five plates on one table, a dish unfolds its ingredients and leads to the menu", async ({
   page,
 }) => {
   await page.goto("/#signatures");
   const dishes = page.getByTestId("signature");
   await expect(dishes).toHaveCount(5);
-  await expect
-    .poll(() => dishes.evaluateAll(checkerboard))
-    .toEqual(["above", "below", "above", "below", "above"]);
+  await expect.poll(() => dishes.evaluateAll(places)).toEqual(["below", "above", "below", "above", "below"]);
 
   const ingredients = (i: number) => dishes.nth(i).getByTestId("ingredients");
   await expect(ingredients(2)).toBeHidden();
@@ -52,6 +50,33 @@ test("signatures: the photos part into a checkerboard, a dish unfolds its ingred
   await expect(page.locator(`#${dish}`)).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId("curtain")).toHaveCount(0);
 });
+
+for (const lang of ["fr", "en", "ar"]) {
+  test(`signatures: every word stays readable next to the photos (${lang})`, async ({ page, visit }) => {
+    const table = page.getByTestId("table");
+    const unreadable: string[] = [];
+    const read = async (where: string) => {
+      const words = await contrasts(table);
+      expect(words.length, where).toBeGreaterThanOrEqual(10); // five names, five prices
+      for (const { text, ratio, min } of words)
+        if (ratio < min) unreadable.push(`${where}: ${text}, ${ratio.toFixed(1)} instead of ${min}`);
+    };
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1600 });
+      await visit("/?motion=reduce", lang);
+      await table.scrollIntoViewIfNeeded();
+      await table.evaluate((t) => Promise.all([...t.querySelectorAll("img")].map((img) => img.decode())));
+      await read(`${width}`);
+      if (width !== 1024) continue; // the narrowest screen where the ingredients unfold
+      for (const dish of await page.getByTestId("signature").all()) {
+        await dish.hover();
+        await expect(dish.getByTestId("ingredients")).toBeVisible();
+        await read(`${width}, ${await dish.getAttribute("data-plat")} pointed at`);
+      }
+    }
+    expect(unreadable).toEqual([]);
+  });
+}
 
 test("the map loads when it gets close, and an address card replaces it when it cannot", async ({
   page,
