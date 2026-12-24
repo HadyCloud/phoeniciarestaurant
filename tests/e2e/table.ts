@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import { expect, type Locator } from "@playwright/test";
 import sharp from "sharp";
 
 /** Runs in the page. For each dish of the table, once its lamp is lit, the side of the photo where its name stands. */
@@ -19,6 +19,10 @@ const HIDE_WORDS =
 
 /** Contrast of each text of the table with what really stands behind it: the letters are hidden, the picture is read. */
 export async function contrasts(table: Locator) {
+  // Even with reduced motion, a change of size or of light takes a frame or two.
+  const moving = () =>
+    table.evaluate((t) => t.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
+  await expect.poll(moving).toBe(0);
   const texts = await table.evaluate((root) => {
     const origin = root.getBoundingClientRect();
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

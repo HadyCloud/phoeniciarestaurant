@@ -276,15 +276,28 @@
   --ornament: var(--color-or);
 }
 
-/* Row of pointed arches: the next band's colour rises into this one (set the colour with text-*). The drawing is 1 px
-   taller than its box: between two pixels, its solid base would come back as a thin line above the points. */
+/* Row of pointed arches: the next band's colour rises into this one (set the colour with text-*). It stands on a solid
+   base that reaches 2 px into the next band, and its drawing is 1 px taller than its box: on a screen set to 125 % or
+   150 %, a joint falling between two pixels would show as a thin line. */
 .arcade {
-  height: 1.5rem;
+  height: calc(1.5rem + 2px);
+  margin-bottom: -2px;
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
-    repeat-x center bottom / 3rem calc(1.5rem + 1px);
-  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24z'/></svg>")
-    repeat-x center bottom / 3rem calc(1.5rem + 1px);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -1 48 27' preserveAspectRatio='none'><path d='M0 26V24C0 13 17 9 24 0c7 9 24 13 24 24v2z'/></svg>")
+    repeat-x center bottom / 3rem calc(1.5rem + 3px);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -1 48 27' preserveAspectRatio='none'><path d='M0 26V24C0 13 17 9 24 0c7 9 24 13 24 24v2z'/></svg>")
+    repeat-x center bottom / 3rem calc(1.5rem + 3px);
+}
+
+/* The edge of the same arches as a thin line of the logo's gold. */
+.arcade-or {
+  position: absolute;
+  inset: -2px 0 0;
+  background: var(--metal);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 48 26' preserveAspectRatio='none'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24' fill='none' stroke='black' stroke-width='1.5'/></svg>")
+    repeat-x center bottom / 3rem calc(1.5rem + 2px);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 48 26' preserveAspectRatio='none'><path d='M0 24C0 13 17 9 24 0c7 9 24 13 24 24' fill='none' stroke='black' stroke-width='1.5'/></svg>")
+    repeat-x center bottom / 3rem calc(1.5rem + 2px);
 }
 
 /* The two textures are SVG filters, slow to draw on a phone: they come in just after the first paint. */
@@ -510,6 +523,10 @@
   .tablee-place:nth-child(even) .tablee-nom {
     inset: calc(var(--u) * 2.6) 0 auto;
   }
+  /* In the middle of the dark between its two neighbours. */
+  [dir="ltr"] [data-plat="sandwich-chawarma-boeuf"] .tablee-nom {
+    translate: var(--u);
+  }
   .tablee-place:nth-child(2) .tablee-lampe {
     transition-delay: 0.18s;
   }
@@ -638,7 +655,7 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Reduced motion: the system setting, ?motion=reduce in the address or the switch in the footer (html[data-motion]).
+/* Reduced motion: the system setting, ?motion=reduce in the address or the switch at the top of the page (html[data-motion]).
    Nothing moves, and anything waiting for a reveal is simply visible. */
 @media (prefers-reduced-motion: reduce) {
   *,

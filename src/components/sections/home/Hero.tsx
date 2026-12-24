@@ -2,7 +2,6 @@ import { preload } from "react-dom";
 import { FilmLoop } from "@/components/motion/FilmLoop";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Logo } from "@/components/ui/Logo";
-import { Arcade } from "@/components/ui/Ornament";
 import { Poster } from "@/components/ui/Poster";
 import { ReserveLink } from "@/components/ui/ReserveLink";
 import { site } from "@/config/site";
@@ -53,7 +52,6 @@ export function Hero({ dict }: { dict: Dictionary }) {
           </div>
         </div>
       </div>
-      <Arcade className="absolute inset-x-0 -bottom-px text-paper" />
     </section>
   );
 }

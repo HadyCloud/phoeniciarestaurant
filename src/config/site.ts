@@ -136,13 +136,14 @@ export const site = {
     source: "phoenicialille.com présente « Notre restaurant libanais » ; même gérant au registre",
   },
 
+  /** Not shown since 24/12/2026, at the client's request. The law asks for it before the real launch: CONTENT_TO_CONFIRM.md, part 5. */
   legal: {
     /** Company registered at the restaurant's address (annuaire-entreprises.data.gouv.fr, 23/12/2026). */
     company: "LINA",
     form: "SARL",
     siren: "922 466 305",
     rcs: "RCS Lille Métropole 922 466 305",
-    /** Legally required, unknown: shown only once filled in. */
+    /** Legally required, unknown. */
     capital: null as string | null,
     vat: null as string | null,
     publisher: null as string | null,

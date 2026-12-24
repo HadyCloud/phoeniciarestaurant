@@ -78,13 +78,15 @@ Fichier : `src/config/site.ts`.
 
 Fichier : `src/config/site.ts`, champ `legal`. Source : Annuaire des entreprises, 23/12/2026.
 
-Affiché : LINA, SARL · RCS Lille Métropole 922 466 305 · hébergement Cloudflare.
+**Rien n'est affiché** : la ligne a été retirée du pied de page le 24 décembre 2026, à la demande du client. La loi (LCEN) demande à tout site professionnel d'identifier son éditeur et son hébergeur : à remettre avant la mise en ligne définitive, dans le pied de page ou sur une page à part.
+
+Relevé : LINA, SARL · RCS Lille Métropole 922 466 305 · hébergement Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.
 
 - [ ] LINA est-elle bien la société qui exploite le restaurant ? Elle est enregistrée à cette adresse.
 - [ ] Capital social, à afficher obligatoirement.
 - [ ] Numéro de TVA intracommunautaire. Le calcul donne `FR82 922466305` ; à vérifier sur une facture avant de l'afficher.
 - [ ] Nom du directeur de la publication, obligatoire. Le registre donne un gérant ; son nom n'est pas affiché tant que vous ne l'avez pas validé.
-- [ ] L'hébergeur affiché est Cloudflare. À corriger si le site est mis en ligne ailleurs.
+- [ ] L'hébergeur est Cloudflare. À corriger si le site est mis en ligne ailleurs.
 
 ## 6. Droits sur les images et le logo
 

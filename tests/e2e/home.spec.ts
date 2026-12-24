@@ -57,7 +57,7 @@ for (const lang of ["fr", "en", "ar"]) {
     const unreadable: string[] = [];
     const read = async (where: string) => {
       const words = await contrasts(table);
-      expect(words.length, where).toBeGreaterThanOrEqual(10); // five names, five prices
+      expect(words.length, where).toBeGreaterThanOrEqual(12); // the title in two parts, five names, five prices
       for (const { text, ratio, min } of words)
         if (ratio < min) unreadable.push(`${where}: ${text}, ${ratio.toFixed(1)} instead of ${min}`);
     };
@@ -105,7 +105,9 @@ test("the map loads when it gets close, and an address card replaces it when it 
   await expect(directions).toBeVisible();
 });
 
-test("the switch in the footer stops everything that moves, and is remembered", async ({ page }) => {
+test("keyboard: the second stop is a switch that stops everything that moves, and is remembered", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.getByTestId("hero-video")).toBeAttached({ timeout: 20_000 });
   const running = () =>
@@ -120,14 +122,20 @@ test("the switch in the footer stops everything that moves, and is remembered", 
           ).length,
     );
   expect(await running()).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Mettre les animations en pause" }).click();
+  const pause = page.getByRole("button", { name: "Mettre les animations en pause" });
+  const size = () => pause.evaluate((e) => Math.round(e.getBoundingClientRect().height));
+  expect(await size()).toBe(1); // out of sight
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(pause).toBeFocused();
+  await expect(pause).toBeInViewport({ ratio: 1 });
+  expect(await size()).toBeGreaterThanOrEqual(44);
+  await page.keyboard.press("Enter");
   await expect(page.getByTestId("hero-video")).toHaveCount(0);
   expect(await running()).toBe(0);
   await page.reload();
-  await expect(page.getByRole("button", { name: "Relancer les animations" })).toBeAttached();
-  await page.getByTestId("motion-toggle").click();
-  // The reload kept the page at its foot, and the film only loads close to the screen.
-  await page.keyboard.press("Home");
+  await page.getByRole("button", { name: "Relancer les animations" }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByTestId("hero-video")).toHaveAttribute("data-playing", "true", { timeout: 20_000 });
 });
 

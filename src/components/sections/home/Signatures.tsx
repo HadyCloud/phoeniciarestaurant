@@ -2,7 +2,7 @@ import { SeenItem } from "@/components/motion/SeenItem";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Arrow } from "@/components/ui/icons";
-import { Arcade } from "@/components/ui/Ornament";
+import { GoldArcade } from "@/components/ui/Ornament";
 import { Picture } from "@/components/ui/Picture";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { menuItemById, SIGNATURE_IDS } from "@/content/menu";
@@ -28,15 +28,15 @@ export function Signatures({ dict }: { dict: Dictionary }) {
     <section
       id="signatures"
       aria-labelledby="signatures-title"
-      className="theme-paper bg-surface pt-(--band) text-fg"
+      className="theme-nuit relative bg-surface pt-(--band) text-fg"
+      data-testid="table"
     >
+      <GoldArcade className="absolute inset-x-0 bottom-full text-charbon-deep" />
       <div className="container-x flex items-end justify-between gap-6">
         <SectionTitle id="signatures-title" title={s.title} />
         {all("max-lg:hidden")}
       </div>
-      <Arcade className="mt-8 -mb-px text-charbon-deep lg:mt-12" />
-
-      <div className="tablee theme-nuit bg-surface text-fg" data-testid="table">
+      <div className="tablee mt-6 bg-surface lg:mt-8">
         <ul className="tablee-liste">
           {dishes.map(({ id, name, price, description, photo }) => (
             <SeenItem key={id} className="tablee-place" data-plat={id} data-testid="signature">

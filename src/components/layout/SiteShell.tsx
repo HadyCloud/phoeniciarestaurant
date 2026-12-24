@@ -6,11 +6,16 @@ import { MOTION_SCRIPT } from "@/lib/motion-script";
 import { restaurantJsonLd } from "@/lib/seo";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { MotionToggle } from "./MotionToggle";
 import { Providers } from "./Providers";
 import { Ticker } from "./Ticker";
 
 /** Without JavaScript, shows what waits for a reveal. */
 const NO_SCRIPT = "[data-reveal]{transform:none!important;clip-path:none!important;opacity:1!important}";
+
+/** Out of sight until the keyboard reaches it. */
+const KEYBOARD_ONLY =
+  "label sr-only z-[110] cursor-pointer bg-fg text-surface focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:px-5 focus:py-4";
 
 /** Root document of every page, in the visitor's language. */
 export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -27,14 +32,12 @@ export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode 
         </noscript>
       </head>
       <body className="theme-paper bg-surface text-fg">
-        <a
-          href="#contenu"
-          className="label sr-only z-[110] bg-fg px-5 py-4 text-surface focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
-        >
+        <a href="#contenu" className={KEYBOARD_ONLY}>
           {dict.a11y.skip}
         </a>
         <Providers>
           <header className="fixed inset-x-0 top-0 z-[75]">
+            <MotionToggle pause={dict.a11y.pause} play={dict.a11y.play} className={KEYBOARD_ONLY} />
             <Ticker dict={dict} />
             <Header dict={dict} />
           </header>

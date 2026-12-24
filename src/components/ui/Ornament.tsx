@@ -13,3 +13,13 @@ export function Filet({ className }: { className?: string }) {
 export function Arcade({ className }: { className?: string }) {
   return <div aria-hidden="true" className={cn("arcade pointer-events-none", className)} />;
 }
+
+/** The same arches with a gold edge, for a dark band that rises into another dark one. */
+export function GoldArcade({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn("pointer-events-none", className)}>
+      <Arcade />
+      <div className="arcade-or" />
+    </div>
+  );
+}

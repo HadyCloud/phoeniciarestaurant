@@ -78,10 +78,10 @@ export function MenuPage({ dict }: { dict: Dictionary }) {
             </ButtonLink>
           </div>
         </div>
-        <Arcade className="absolute inset-x-0 -bottom-px text-paper" />
       </header>
 
-      <div className="theme-paper bg-surface text-fg">
+      <div className="theme-paper relative bg-surface text-fg">
+        <Arcade className="absolute inset-x-0 bottom-full text-paper" />
         <MenuTabs
           tabs={menu.categories.map((m) => ({ id: m.id, title: m.title[lang] }))}
           label={dict.a11y.categories}
@@ -97,12 +97,19 @@ export function MenuPage({ dict }: { dict: Dictionary }) {
                 key={group[0]?.id}
                 className={cn(
                   "relative bg-surface pb-16 text-fg lg:pb-24",
-                  // `clip`, not `hidden`: a hidden overflow still scrolls when a link leads to a category inside.
-                  dark ? "theme-charbon papier-noir overflow-clip" : "theme-paper",
+                  dark ? "theme-charbon papier-noir" : "theme-paper",
                 )}
               >
+                {i > 0 && (
+                  <Arcade
+                    className={cn(
+                      "absolute inset-x-0 bottom-full",
+                      dark ? "papier-noir text-charbon" : "text-paper",
+                    )}
+                  />
+                )}
                 {dark && (
-                  <>
+                  <div className="absolute inset-0 overflow-clip">
                     <Trait
                       name="sandwich"
                       className="start-[-8rem] top-[1rem] w-[34rem] lg:start-[-6rem] lg:w-[52rem]"
@@ -111,16 +118,11 @@ export function MenuPage({ dict }: { dict: Dictionary }) {
                       name="rouleaux"
                       className="end-[-7rem] bottom-[-3rem] w-[26rem] lg:end-[-4rem] lg:w-[40rem]"
                     />
-                  </>
+                  </div>
                 )}
                 {group.map((category) => (
                   <Category key={category.id} category={category} dict={dict} />
                 ))}
-                {i < all.length - 1 && (
-                  <Arcade
-                    className={cn("absolute inset-x-0 -bottom-px", dark ? "text-paper" : "text-charbon")}
-                  />
-                )}
                 {i === all.length - 1 && (
                   <p className="container-x mt-14 flex flex-col items-center gap-3 text-center text-muted">
                     <span aria-hidden="true" className="losange text-ornament" />

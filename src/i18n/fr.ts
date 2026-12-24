@@ -21,6 +21,8 @@ export const fr = {
     reviews: "Avis de clients",
     stars: "{n} étoiles sur 5",
     newTab: "nouvel onglet",
+    pause: "Mettre les animations en pause",
+    play: "Relancer les animations",
   },
   nav: { home: "Accueil", carte: "La Carte", info: "Infos", reserve: "Réserver" },
   hero: {
@@ -65,8 +67,6 @@ export const fr = {
   reservation: {
     eyebrow: "Réserver",
     title: "Un coup de fil, *une table.*",
-    lead: "Appelez pendant le service : c'est le plus simple pour garder une table ou préparer une commande à emporter.",
-    points: ["Sur place ou à emporter", "Allergies, régimes : dites-le en réservant"],
     delivery: "En livraison sur Uber Eats",
     today: "Aujourd'hui",
     platformTitle: "Votre heure, *votre table.*",
@@ -75,8 +75,7 @@ export const fr = {
     frameTitle: "Formulaire de réservation",
   },
   info: {
-    eyebrow: "Nous trouver",
-    title: "Place Philippe Lebon, *à Lille.*",
+    title: "Nous retrouver, *avec amour.*",
     address: "Adresse",
     hours: "Horaires",
     phone: "Téléphone",
@@ -91,14 +90,6 @@ export const fr = {
   },
   footer: {
     sister: "La maison sœur :",
-    host: "Hébergement :",
-    publisher: "Directeur de la publication :",
-    capital: "au capital de",
-    vat: "TVA",
-    noTrackers: "Pas de traceurs, pas de bandeau cookies.",
-    pause: "Mettre les animations en pause",
-    play: "Relancer les animations",
-    map: "Plan © les contributeurs d'OpenStreetMap",
   },
   carte: {
     title: "La *Carte*",

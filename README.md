@@ -22,7 +22,7 @@ Le site s'ouvre sur http://localhost:3000.
 
 | Pour changer | Fichier |
 |---|---|
-| Horaires, jours fériés, téléphone, adresse, note Google, liens, mentions légales | `src/config/site.ts` |
+| Horaires, jours fériés, téléphone, adresse, note Google, liens, société | `src/config/site.ts` |
 | Plats, prix, catégories, plats de l'accueil | `src/content/menu.ts` |
 | Avis | `src/content/reviews.ts` |
 | Description et source des photos | `src/content/photos.ts` |
@@ -59,7 +59,7 @@ Pour ajouter une photo de plat, suivre la fin de [docs/PHOTO_REQUEST.md](docs/PH
 
 ## Réservation
 
-Aujourd'hui, « Réserver » appelle le restaurant sur téléphone et affiche le numéro en grand sur ordinateur.
+Aujourd'hui, « Réserver » appelle le restaurant sur téléphone et affiche le numéro sur ordinateur.
 
 Pour prendre les réservations en ligne :
 

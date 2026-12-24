@@ -22,6 +22,8 @@ export const en: Dictionary = {
     reviews: "Guest reviews",
     stars: "{n} out of 5 stars",
     newTab: "new tab",
+    pause: "Pause animations",
+    play: "Resume animations",
   },
   nav: { home: "Home", carte: "Menu", info: "Find us", reserve: "Book" },
   hero: {
@@ -66,8 +68,6 @@ export const en: Dictionary = {
   reservation: {
     eyebrow: "Book",
     title: "One phone call, *one table.*",
-    lead: "Call during opening hours: it is the easiest way to keep a table or to order something to take away.",
-    points: ["Eat in or take away", "Allergies, diets: tell us when you book"],
     delivery: "Delivered by Uber Eats",
     today: "Today",
     platformTitle: "Your time, *your table.*",
@@ -76,8 +76,7 @@ export const en: Dictionary = {
     frameTitle: "Booking form",
   },
   info: {
-    eyebrow: "Find us",
-    title: "Place Philippe Lebon, *Lille.*",
+    title: "Find us, *with love.*",
     address: "Address",
     hours: "Opening hours",
     phone: "Phone",
@@ -92,14 +91,6 @@ export const en: Dictionary = {
   },
   footer: {
     sister: "Our sister house:",
-    host: "Hosting:",
-    publisher: "Publisher:",
-    capital: "share capital",
-    vat: "VAT",
-    noTrackers: "No trackers, no cookie banner.",
-    pause: "Pause animations",
-    play: "Resume animations",
-    map: "Map © OpenStreetMap contributors",
   },
   carte: {
     title: "The *Menu*",

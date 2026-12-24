@@ -22,6 +22,8 @@ export const ar: Dictionary = {
     reviews: "آراء الزبائن",
     stars: "{n} من 5 نجوم",
     newTab: "نافذة جديدة",
+    pause: "إيقاف الحركة",
+    play: "تشغيل الحركة",
   },
   nav: { home: "الرئيسية", carte: "القائمة", info: "موقعنا", reserve: "احجز" },
   hero: {
@@ -66,8 +68,6 @@ export const ar: Dictionary = {
   reservation: {
     eyebrow: "احجز",
     title: "مكالمة واحدة، *طاولة واحدة.*",
-    lead: "اتصل بنا خلال أوقات العمل: إنها أسهل طريقة لحجز طاولة أو لتحضير طلب تأخذه معك.",
-    points: ["عندنا أو لتأخذها معك", "حساسية أو نظام غذائي: أخبرنا عند الحجز"],
     delivery: "توصيل عبر Uber Eats",
     today: "اليوم",
     platformTitle: "ساعتك، *وطاولتك.*",
@@ -75,8 +75,7 @@ export const ar: Dictionary = {
     frameTitle: "استمارة الحجز",
   },
   info: {
-    eyebrow: "موقعنا",
-    title: "ساحة فيليب لوبون، *في ليل.*",
+    title: "نلقاكم هنا، *بكل حب.*",
     address: "العنوان",
     hours: "أوقات العمل",
     phone: "الهاتف",
@@ -91,14 +90,6 @@ export const ar: Dictionary = {
   },
   footer: {
     sister: "المطعم الشقيق:",
-    host: "الاستضافة:",
-    publisher: "مدير النشر:",
-    capital: "رأس المال",
-    vat: "الرقم الضريبي",
-    noTrackers: "لا أدوات تتبّع ولا نافذة ملفات تعريف الارتباط.",
-    pause: "إيقاف الحركة",
-    play: "تشغيل الحركة",
-    map: "الخريطة © المساهمون في OpenStreetMap",
   },
   carte: {
     title: "قائمة *الطعام*",

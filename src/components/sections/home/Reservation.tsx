@@ -13,20 +13,20 @@ import { TodayHours } from "./TodayHours";
 /** Colours handed to the booking form so it blends into its card. */
 const LOOK = { accent: "16120e", bg: "ebe1cd", fg: "16120e", radius: "0", font: "Josefin Sans" };
 
-/** Booking by phone: the number in very large type, whether they are open, today's hours. */
+/** Booking by phone: the number, whether they are open, today's hours. */
 function ByPhone({ dict }: { dict: Dictionary }) {
   return (
-    <div className="mt-8 flex flex-col items-start">
+    <div className="mt-5 flex flex-col items-start">
       <a
         dir="ltr"
         href={telHref()}
         aria-label={`${dict.a11y.call}, ${site.phone.display}`}
         data-testid="reserve-phone"
-        className="display tabular block whitespace-nowrap py-1 text-[clamp(2.6rem,11.2vw,4.75rem)] leading-none underline decoration-1 decoration-ornament underline-offset-[0.16em] transition-colors duration-500 hover:text-accent lg:text-[clamp(3.5rem,5.6vw,5.25rem)]"
+        className="display tabular inline-flex min-h-11 items-center whitespace-nowrap text-title underline decoration-1 decoration-ornament underline-offset-[0.2em] transition-colors duration-500 hover:text-accent"
       >
         {site.phone.display}
       </a>
-      <ServiceStatus dict={dict} variant="line" className="mt-6" />
+      <ServiceStatus dict={dict} variant="line" className="mt-4" />
       <TodayHours dict={dict} className="mt-2" />
     </div>
   );
@@ -45,19 +45,11 @@ export function Reservation({ dict }: { dict: Dictionary }) {
             id="reserver-title"
             eyebrow={r.eyebrow}
             title={form ? r.platformTitle : r.title}
-            lead={form ? r.platformLead : r.lead}
+            lead={form ? r.platformLead : undefined}
           />
           {!form && <ByPhone dict={dict} />}
-          <ul className="mt-7 flex flex-col gap-2 border-rule border-t pt-6">
-            {r.points.map((point) => (
-              <li key={point} className="flex items-baseline gap-3.5">
-                <span aria-hidden="true" className="losange -translate-y-[0.1em] text-ornament" />
-                {point}
-              </li>
-            ))}
-          </ul>
           {uberEats && (
-            <ButtonLink href={uberEats} variant="underline" className="mt-3" testId="uber-eats">
+            <ButtonLink href={uberEats} variant="underline" className="mt-4" testId="uber-eats">
               {r.delivery} <Arrow />
             </ButtonLink>
           )}
@@ -71,7 +63,7 @@ export function Reservation({ dict }: { dict: Dictionary }) {
             />
           </div>
         ) : (
-          <ImageReveal className="aspect-[4/3] rounded-[1.5rem] lg:aspect-[4/5] lg:rounded-[2rem]">
+          <ImageReveal className="aspect-[4/3] rounded-[1.5rem] lg:aspect-[3/2] lg:rounded-[2rem]">
             <Picture
               id="comptoir"
               alt={photoById("comptoir")?.alt[lang] ?? ""}

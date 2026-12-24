@@ -22,18 +22,18 @@ const isReduced = () => document.documentElement.dataset.motion === "reduce" || 
 
 /**
  * True when the visitor asked for less motion: in their system settings, with `?motion=reduce` in the address
- * (see motion-script.ts) or with the switch in the footer. `null` on the server and during hydration: treat it as "not known yet".
+ * (see motion-script.ts) or with the switch at the top of the page. `null` on the server and during hydration: treat it as "not known yet".
  */
 export function useReduced(): boolean | null {
   return useSyncExternalStore<boolean | null>(subscribe, isReduced, () => null);
 }
 
-/** True when the system itself asks for less motion: the switch in the footer has nothing to add. */
+/** True when the system itself asks for less motion: the switch has nothing to add. */
 export function useSystemReduced(): boolean {
   return useSyncExternalStore(subscribe, systemReduced, () => false);
 }
 
-/** The switch in the footer. Kept for the visit, like `?motion=reduce`. */
+/** The switch at the top of the page. Kept for the visit, like `?motion=reduce`. */
 export function chooseMotion(reduce: boolean) {
   const root = document.documentElement;
   if (reduce) root.dataset.motion = "reduce";

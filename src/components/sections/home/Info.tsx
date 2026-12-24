@@ -21,7 +21,7 @@ function Row({ label, children, className }: { label: string; children: ReactNod
 const link =
   "underline decoration-ornament underline-offset-4 transition-colors duration-500 hover:text-accent inline-flex items-center max-lg:min-h-11";
 
-/** "Nous trouver": the map, then the visit card with everything needed to come, call or order. */
+/** The map, then the visit card with everything needed to come, call or order. */
 export function Info({ dict }: { dict: Dictionary }) {
   const i = dict.info;
   const { address, phone, social, delivery, google } = site;
@@ -32,7 +32,7 @@ export function Info({ dict }: { dict: Dictionary }) {
       className="theme-sable band bg-surface pb-[calc(var(--band)+1.5rem)] text-fg"
     >
       <div className="container-x">
-        <SectionTitle id="infos-title" eyebrow={i.eyebrow} title={i.title} />
+        <SectionTitle id="infos-title" title={i.title} />
         <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-7">
           <MapPlan dict={dict} />
           <div className="@container rounded-[1.5rem] bg-card p-5 sm:p-8 lg:rounded-[2rem] lg:p-9">
@@ -44,7 +44,7 @@ export function Info({ dict }: { dict: Dictionary }) {
                     href={telHref()}
                     aria-label={`${dict.a11y.call}, ${phone.display}`}
                     data-testid="info-phone"
-                    className="display tabular inline-flex min-h-11 items-center whitespace-nowrap text-[clamp(2rem,2.9vw,2.6rem)] leading-none transition-colors duration-500 hover:text-accent"
+                    className={cn("tabular whitespace-nowrap", link)}
                   >
                     {phone.display}
                   </a>

@@ -18,7 +18,7 @@
 
 **Typographies, relevées sur la carte imprimée.** DM Serif Display pour les titres et les prix, italique pour la chute ; Josefin Sans pour les étiquettes et le texte. Ce sont les deux polices de leur carte. En arabe : Amiri et Noto Sans Arabic.
 
-**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte. L'ardoise noire de leurs photos de plats, pour les cinq signatures : une seule longue table, d'où les assiettes sortent de l'ombre.
+**Motifs.** Le filet qui s'efface autour d'un losange, sous le nom dans le logo. Les arcades en ogive au bord des bandes, soulignées d'un filet d'or là où le film rencontre la table : deux fonds sombres, une seule frontière. Les dessins au trait de la carte imprimée, très discrets, sur la page La Carte. L'ardoise noire de leurs photos de plats, pour les cinq signatures : une seule longue table, d'où les assiettes sortent de l'ombre.
 
 **Champ lexical.** Les Phéniciens : la mer, l'alphabet.
 
@@ -36,7 +36,7 @@
 | Signatures | Nos cinq *signatures.* | Our five *signatures.* | خمسة أطباق *بتوقيعنا.* |
 | Avis | Vos mots, *à la lettre.* | Your words, *to the letter.* | كلماتكم، *بالحرف الواحد.* |
 | Réserver | Un coup de fil, *une table.* | One phone call, *one table.* | مكالمة واحدة، *طاولة واحدة.* |
-| Infos | Place Philippe Lebon, *à Lille.* | Place Philippe Lebon, *Lille.* | ساحة فيليب لوبون، *في ليل.* |
+| Infos | Nous retrouver, *avec amour.* | Find us, *with love.* | نلقاكم هنا، *بكل حب.* |
 | La Carte | La *Carte* | The *Menu* | قائمة *الطعام* |
 | 404 | Cette page a pris *le large.* | This page has *set sail.* | هذه الصفحة *أبحرت بعيدًا.* |
 
@@ -44,7 +44,7 @@
 
 | Dossier | Rôle |
 |---|---|
-| `src/config/site.ts` | Tous les faits : adresse, horaires, téléphone, note, mentions légales. Chaque fait incertain porte `confirmed: false` et sa source |
+| `src/config/site.ts` | Tous les faits : adresse, horaires, téléphone, note, société (pour les mentions légales, non affichées). Chaque fait incertain porte `confirmed: false` et sa source |
 | `src/content/` | Carte (contrôlée par un schéma Zod), avis, photos |
 | `src/i18n/` | Textes en français, anglais, arabe. Le français donne la forme ; un texte oublié ailleurs bloque la compilation |
 | `src/components/` | `layout` (bandeau, en-tête, pied), `sections` (accueil, carte), `motion` (film, rideau, révélations), `ui` |
@@ -69,7 +69,8 @@
 | Pas de balises `hreflang` | Elles demandent une adresse par langue. Ici la langue est dans un cookie |
 | « Réserver » appelle le restaurant, sans formulaire | Phoenicia n'est pas sur la plateforme de réservation. Le site est prêt : voir le README, partie Réservation |
 | Bouton « itinéraire » dans l'en-tête du téléphone | Appel et itinéraire restent à un geste, où que l'on soit |
-| Bouton « Mettre les animations en pause » en pied de page | Obligation d'accessibilité dès qu'un film ou un bandeau tourne seul |
+| Bouton « Mettre les animations en pause » visible au clavier seulement, à la deuxième touche Tab | Retiré du pied de page à la demande du client. Un moyen d'arrêter ce qui tourne seul reste nécessaire pour l'accessibilité |
+| Pas de mentions légales sur l'essai | Retirées à la demande du client. À remettre avant la mise en ligne : voir CONTENT_TO_CONFIRM.md, partie 5 |
 | Pas de cadre « PHOTO · … » à la place des photos manquantes | Les plats sans photo s'affichent en texte, comme sur la carte imprimée. La liste est dans PHOTO_REQUEST.md |
 | Premier plat en grand dans certaines catégories | Les meilleures photos méritent plus qu'une vignette |
 | Photos et films gardés une semaine par les navigateurs, pas un an | Le nom du fichier ne change pas quand on remplace une photo |
