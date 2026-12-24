@@ -37,10 +37,11 @@ describe("hours table", () => {
     render(<HoursTable dict={fr} />);
     vi.useRealTimers();
     const today = document.querySelectorAll("[data-today]");
-    expect(today).toHaveLength(2); // one in the week table, one in the grouped one for phones
+    expect(today).toHaveLength(2); // the day in the week table; on phones the special day, not "Jeu–Dim"
     expect(today[0]).toHaveTextContent("Jeudi");
     expect(today[0]).toHaveTextContent("Aujourd'hui");
     expect(today[0]).toHaveTextContent("11h30–17h");
+    expect(today[1]).toHaveTextContent(/Jeudi 24 décembre.*Aujourd'hui.*11h30–17h/);
     expect(screen.getByTestId("special-hours")).toHaveTextContent("Vendredi 25 décembre");
   });
 });

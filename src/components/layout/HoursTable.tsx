@@ -25,6 +25,19 @@ function Services({ value }: { value: string }) {
   ));
 }
 
+function Today({ dict, className }: { dict: Dictionary; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "label inline-block rounded-full bg-fg px-2 py-px align-[0.1em] text-[0.625rem] text-surface tracking-[0.08em]",
+        className,
+      )}
+    >
+      {dict.info.today}
+    </span>
+  );
+}
+
 function Rows({
   rows,
   now,
@@ -36,17 +49,16 @@ function Rows({
   dict: Dictionary;
   className: string;
 }) {
+  const special = now !== null && site.hours.exceptions.some((e) => e.date === now.date);
   return (
     <table className={cn("w-full border-collapse text-start", className)}>
       <caption className="sr-only">{dict.info.hours}</caption>
       <tbody>
         {rows.map((row) => {
-          const today = now !== null && row.weekdays.includes(now.weekday);
-          // On a special day, today's row tells the truth for today.
-          const value =
-            today && row.weekdays.length === 1
-              ? formatWindows(windowsOn(now.date, site.hours), dict)
-              : row.value;
+          // On a special day, today's row tells the truth for today; a row for several days cannot, so the list below does.
+          const today =
+            now !== null && row.weekdays.includes(now.weekday) && !(special && row.weekdays.length > 1);
+          const value = today ? formatWindows(windowsOn(now.date, site.hours), dict) : row.value;
           return (
             <tr
               key={row.day}
@@ -58,11 +70,7 @@ function Rows({
             >
               <th scope="row" className="py-2 pe-3 text-start align-baseline font-[inherit]">
                 {row.day}
-                {today && (
-                  <span className="label ms-2 inline-block rounded-full bg-fg px-2 py-px align-[0.1em] text-[0.625rem] text-surface tracking-[0.08em]">
-                    {dict.info.today}
-                  </span>
-                )}
+                {today && <Today dict={dict} className="ms-2" />}
               </th>
               <td className="tabular py-2 text-end align-baseline">
                 <Services value={value} />
@@ -88,8 +96,17 @@ export function HoursTable({ dict }: { dict: Dictionary }) {
           <p className="label text-accent">{dict.info.exceptional}</p>
           <ul className="mt-1.5">
             {special.map((e) => (
-              <li key={e.date} className="flex justify-between gap-4 text-fg">
-                <span>{e.day}</span>
+              <li
+                key={e.date}
+                data-today={e.date === now?.date || undefined}
+                className={cn(
+                  "flex justify-between gap-4 text-fg",
+                  e.date === now?.date && "max-sm:font-semibold",
+                )}
+              >
+                <span>
+                  {e.day} {e.date === now?.date && <Today dict={dict} className="sm:hidden" />}
+                </span>
                 <span className="tabular text-end">
                   <Services value={e.value} />
                 </span>
