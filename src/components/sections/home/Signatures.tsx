@@ -1,23 +1,24 @@
 import { SeenItem } from "@/components/motion/SeenItem";
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { PriceText } from "@/components/sections/carte/Price";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Arrow } from "@/components/ui/icons";
+import { MenuText } from "@/components/ui/MenuText";
 import { GoldArcade } from "@/components/ui/Ornament";
 import { Picture } from "@/components/ui/Picture";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { menuItemById, SIGNATURE_IDS } from "@/content/menu";
-import { photoById } from "@/content/photos";
+import { signatures } from "@/content/menu";
 import { type Dictionary, type Lang, routes } from "@/i18n";
-import { formatPrice } from "@/lib/format";
+import { cn, menuText } from "@/lib/format";
+import { dishAlt } from "@/lib/media";
 
 /**
  * The five dishes to start with, laid on one long dark table: no frame, each plate comes out of the shade
- * (.tablee in globals.css, where the light is set dish by dish).
+ * (.tablee in globals.css, where the light is set photo by photo).
  */
 export function Signatures({ dict }: { dict: Dictionary }) {
   const s = dict.signatures;
   const lang = dict.lang as Lang;
-  const dishes = SIGNATURE_IDS.map(menuItemById).filter((item) => item !== undefined);
   const all = (className: string) => (
     <ButtonLink href={routes.carte} variant="underline" className={className}>
       {s.all} <Arrow />
@@ -38,29 +39,44 @@ export function Signatures({ dict }: { dict: Dictionary }) {
       </div>
       <div className="tablee mt-6 bg-surface lg:mt-8">
         <ul className="tablee-liste">
-          {dishes.map(({ id, name, price, description, photo }) => (
-            <SeenItem key={id} className="tablee-place" data-plat={id} data-testid="signature">
-              <TransitionLink href={`${routes.carte}#${id}`} className="tablee-plat">
+          {signatures.map((dish) => (
+            <SeenItem
+              key={dish.id}
+              className="tablee-place"
+              data-plat={typeof dish.photo === "string" ? dish.photo : undefined}
+              data-testid="signature"
+            >
+              <TransitionLink href={`${routes.carte}#${dish.id}`} className="tablee-plat">
                 <span className="tablee-photo">
                   <span data-reveal="" className="tablee-lampe">
                     <Picture
-                      id={photo}
-                      alt={(photo && photoById(photo)?.alt[lang]) || name[lang]}
-                      placeholder={name[lang]}
+                      photo={dish.photo}
+                      alt={dishAlt(dish, lang)}
+                      placeholder={menuText(dish.name, lang)}
                       sizes="(min-width: 120rem) 40rem, (min-width: 48rem) 33vw, 88vw"
                     />
                   </span>
                 </span>
                 <span className="tablee-nom">
-                  <span className="display max-w-(--mots) text-balance text-(length:--nom) leading-[1.04]">
-                    {name[lang]}
+                  <span
+                    className={cn(
+                      "display max-w-(--mots) text-balance leading-[1.04]",
+                      // Beyond two lines or so, smaller letters: the name stays clear of the plate.
+                      menuText(dish.name, lang).length > 24
+                        ? "text-[length:calc(var(--nom)*0.8)]"
+                        : "text-(length:--nom)",
+                    )}
+                  >
+                    <MenuText text={dish.name} lang={lang} />
                   </span>
-                  <span className="display tabular mt-2.5 text-(length:--prix) text-accent leading-none">
-                    {price === null ? dict.carte.priceTbd : formatPrice(price, lang)}
+                  <span className="display tabular mt-2.5 max-w-(--mots) text-(length:--prix) text-accent leading-none">
+                    <PriceText item={dish} dict={dict} />
                   </span>
                   <span className="tablee-detail text-balance text-[clamp(0.9375rem,calc(var(--u)*1.18),1.1875rem)] text-muted leading-[1.36]">
                     <span data-testid="ingredients" className="min-h-0 overflow-hidden">
-                      <span className="block pt-3">{description?.[lang]}</span>
+                      <span className="line-clamp-5 pt-3">
+                        {dish.description && <MenuText text={dish.description} lang={lang} />}
+                      </span>
                     </span>
                   </span>
                 </span>

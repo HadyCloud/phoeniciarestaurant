@@ -47,7 +47,10 @@ Le fichier d'origine, en AI, SVG ou PDF.
 
 ## Ajouter une photo de plat
 
+Le plus simple : l'envoyer depuis Locabey Editor. Pour choisir le point à garder visible et servir plusieurs tailles, passer par le dépôt :
+
 1. Déposer le fichier dans `photos/plats/`, par exemple `labne.jpg`.
 2. La décrire dans `src/content/photos.ts` : point à garder visible, texte de remplacement dans les trois langues, source.
-3. Ajouter `photo: "labne"` au plat dans `src/content/menu.ts`.
-4. Lancer `pnpm assets:photos labne`, puis `pnpm assets:docs`.
+3. Lancer `pnpm assets:photos labne`.
+4. Dans `content/carte.json`, donner la photo au plat : `"photo": { "small": "public/images/labne-480.webp", "large": "public/images/labne-1200.webp" }`.
+5. Lancer `pnpm assets:docs`.

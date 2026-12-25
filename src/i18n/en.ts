@@ -96,6 +96,7 @@ export const en: Dictionary = {
     title: "The *Menu*",
     printed: ["All our wraps and desserts are homemade", "Our fries are fresh"],
     priceTbd: "Ask for price",
+    extras: "Extras:",
     enlarge: "Enlarge the photo",
     viewer: "Photos of the dishes",
     close: "Close",

@@ -21,6 +21,7 @@ const TYPES: Record<string, string> = {
   ".ico": "image/x-icon",
   ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json",
   ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml",
@@ -30,13 +31,19 @@ const TYPES: Record<string, string> = {
 };
 
 /** The rules of public/_headers, which Cloudflare applies by itself on the real site. */
-const rules: { start: string; headers: [string, string][] }[] = [];
+const rules: { path: RegExp; headers: [string, string][] }[] = [];
 for (const line of readFileSync(join(ASSETS, "_headers"), "utf8").split("\n")) {
   if (!line.trim() || line.startsWith("#")) continue;
   const [, name, value] = /^\s+([\w-]+): (.+)$/.exec(line) ?? [];
   if (name && value) rules.at(-1)?.headers.push([name, value]);
   // The rule for workers.dev addresses always applies: a trial lives nowhere else.
-  else rules.push({ start: line.replace(/^https:\/\/[^/]+/, "").replace(/\*$/, ""), headers: [] });
+  else {
+    const path = line
+      .replace(/^https:\/\/[^/]+/, "")
+      .replaceAll(".", "\\.")
+      .replaceAll("*", ".*");
+    rules.push({ path: new RegExp(`^${path}$`), headers: [] });
+  }
 }
 
 rmSync(OUT, { recursive: true, force: true });
@@ -54,7 +61,7 @@ for (const entry of readdirSync(ASSETS, { recursive: true, withFileTypes: true }
   copyFileSync(source, join(OUT, "files", `${hash}.bin`));
   const path = source.slice(ASSETS.length).replaceAll("\\", "/");
   const headers = JSON.stringify(
-    Object.fromEntries(rules.filter((rule) => path.startsWith(rule.start)).flatMap((rule) => rule.headers)),
+    Object.fromEntries(rules.filter((rule) => rule.path.test(path)).flatMap((rule) => rule.headers)),
   );
   if (!sets.includes(headers)) sets.push(headers);
   const row = [type, `"${hash}"`, sets.indexOf(headers)].map((value) => JSON.stringify(value)).join(", ");
