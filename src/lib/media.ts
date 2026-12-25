@@ -24,7 +24,7 @@ export function squareSrcSet(id: string, ext: "avif" | "webp"): string {
   return [160, 320, 480].map((w) => `/images/${id}-sq-${w}.${ext} ${w}w`).join(", ");
 }
 
-/** What the photo of a dish shows. Nobody describes the ones sent from locabey.com: the name of the dish does. */
+/** What the photo of a dish shows. Nobody describes the ones sent from Locabey Editor: the name of the dish does. */
 export function dishAlt({ photo, name }: Pick<MenuItem, "photo" | "name">, lang: Lang): string {
   return (typeof photo === "string" && photoById(photo)?.alt[lang]) || menuText(name, lang);
 }

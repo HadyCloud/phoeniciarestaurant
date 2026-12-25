@@ -28,7 +28,7 @@ const config: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       },
       {
-        // Photos sent from locabey.com: each one has its own name. Not version.json, next to them: the platform
+        // Photos sent from Locabey Editor: each one has its own name. Not version.json, next to them: the editor
         // reads it to know that a new menu is online.
         source: "/carte-photos/:file(.+\\.jpg)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

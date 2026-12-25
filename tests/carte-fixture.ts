@@ -36,7 +36,7 @@ export const CARTE = {
         },
         signature(2, "caviar-betteraves", "Caviar de betteraves"),
         {
-          // Added by the restaurateur: French only, extras, and a photo sent from locabey.com.
+          // Added by the restaurateur: French only, extras, and a photo sent from Locabey Editor.
           id: "labne-ab12",
           name: { fr: "Labné" },
           description: { fr: "Yaourt égoutté", en: "Former text", stale: ["en"] },

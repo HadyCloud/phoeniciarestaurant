@@ -47,7 +47,7 @@ Le fichier d'origine, en AI, SVG ou PDF.
 
 ## Ajouter une photo de plat
 
-Le plus simple : l'envoyer depuis « Ma carte », sur locabey.com. Pour choisir le point à garder visible et servir plusieurs tailles, passer par le dépôt :
+Le plus simple : l'envoyer depuis Locabey Editor. Pour choisir le point à garder visible et servir plusieurs tailles, passer par le dépôt :
 
 1. Déposer le fichier dans `photos/plats/`, par exemple `labne.jpg`.
 2. La décrire dans `src/content/photos.ts` : point à garder visible, texte de remplacement dans les trois langues, source.

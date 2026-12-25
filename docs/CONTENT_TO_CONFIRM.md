@@ -39,7 +39,7 @@ Deux sources se contredisent. Le site n'affiche que les heures communes aux deux
 
 ## 3. Carte et prix
 
-Fichier : `content/carte.json`, que le restaurateur peut aussi modifier depuis locabey.com.
+Fichier : `content/carte.json`, que le restaurateur peut aussi modifier dans Locabey Editor.
 
 | Point | Ce qu'on sait | Affiché |
 |---|---|---|

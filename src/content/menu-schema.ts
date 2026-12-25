@@ -1,7 +1,7 @@
 /**
- * The menu, as written in content/carte.json. The restaurateur changes that file from "Ma carte" on locabey.com
- * (repo HadyCloud/reservations, which owns the format): each publication there is a commit here. This schema checks
- * the file when the site is built, and turns it into what the pages show.
+ * The menu, as written in content/carte.json. The restaurateur changes that file in Locabey Editor (repo
+ * HadyCloud/locabey-editor, which owns the format): each publication there is a commit here. This schema checks the
+ * file when the site is built, and turns it into what the pages show.
  */
 import { z } from "zod";
 import { images } from "./generated/images.ts";
@@ -43,7 +43,7 @@ const amount = z
 const tagSchema = z.enum(["V", "VG", "SG", "EPICE", "HALAL", "A_PARTAGER"]);
 export type MenuTag = z.infer<typeof tagSchema> | "SIGNATURE";
 
-/** Id of one of the site's own photos (src/content/photos.ts), or the two files of a photo sent from locabey.com. */
+/** Id of one of the site's own photos (src/content/photos.ts), or the two files of a photo sent from Locabey Editor. */
 export type DishPhoto = string | { small: string; large: string };
 
 const photoSchema = z
@@ -89,7 +89,7 @@ const menuCategorySchema = z
   .object({
     id,
     name: text,
-    /** false: a list without photos. The platform then asks for none. */
+    /** false: a list without photos. The editor then asks for none. */
     photos: z.boolean().default(true),
     site: z
       .object({
