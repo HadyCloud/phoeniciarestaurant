@@ -6,10 +6,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "build": {
-    // For a branch, Cloudflare runs `wrangler versions upload`, which sends the site as it is: build it first. A preview
+    // For a branch, Cloudflare runs `wrangler preview`, which sends the site as it is: build it first. A preview
     // does without the address of the site, which only `pnpm cf:deploy` asks for. That one has already built it.
     "command": "test -f .open-next/worker.js || pnpm exec opennextjs-cloudflare build"
   },
+  // `wrangler preview` refuses to run without this block, even empty.
+  "previews": {},
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
