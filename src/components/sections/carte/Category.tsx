@@ -1,7 +1,8 @@
+import { MenuText } from "@/components/ui/MenuText";
 import { menu } from "@/content/menu";
 import type { MenuCategory } from "@/content/menu-schema";
 import type { Dictionary, Lang } from "@/i18n";
-import { cn } from "@/lib/format";
+import { cn, menuText } from "@/lib/format";
 import { DishCard, FeaturedDish } from "./DishCard";
 import { DishRow } from "./DishRow";
 import { FormuleCard } from "./FormuleCard";
@@ -25,7 +26,9 @@ export function Category({ category, dict }: { category: MenuCategory; dict: Dic
   const lang = dict.lang as Lang;
   const { Item, list } = LAYOUTS[category.layout];
   // "Accompagnements" in capitals is wider than a phone at the usual size.
-  const long = category.title[lang].split(" ").some((word) => word.length > 12);
+  const long = menuText(category.name, lang)
+    .split(" ")
+    .some((word) => word.length > 12);
   return (
     <section
       id={category.id}
@@ -42,9 +45,15 @@ export function Category({ category, dict }: { category: MenuCategory; dict: Dic
           long && "max-sm:text-[min(6.2vw,1.75rem)]",
         )}
       >
-        <span className={long ? undefined : "max-w-[75%]"}>{category.title[lang]}</span>
+        <span className={long ? undefined : "max-w-[75%]"}>
+          <MenuText text={category.name} lang={lang} />
+        </span>
       </h2>
-      {category.note && <p className="mt-2 text-center text-muted">{category.note[lang]}</p>}
+      {category.note && (
+        <p className="mt-2 text-center text-muted">
+          <MenuText text={category.note} lang={lang} />
+        </p>
+      )}
       <ul className={`mt-7 lg:mt-10 ${list}`}>
         {category.items.map((item, i) =>
           i === 0 && category.layout === "cards" && category.items.length % 2 === 1 && item.photo ? (

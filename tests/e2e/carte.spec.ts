@@ -1,3 +1,4 @@
+import { menuItems } from "../../src/content/menu";
 import { expectNoA11yViolations } from "./axe";
 import { expect, test } from "./fixtures";
 
@@ -11,7 +12,7 @@ test("the tabs follow the scroll, jump to a category and put it in the address",
   await tabs.getByRole("link", { name: "Desserts" }).click();
   await expect(page).toHaveURL(/\/carte\?cat=desserts$/);
   await expect(tabs.getByRole("link", { name: "Desserts" })).toHaveAttribute("aria-current", "true");
-  await expect(page.locator("#mohalabia")).toBeInViewport();
+  await expect(page.locator("#desserts").getByTestId("dish").first()).toBeInViewport();
   await expect(tabs).toBeInViewport();
 });
 
@@ -31,11 +32,16 @@ test("a link can open the menu on a category", async ({ page }) => {
 test("the photo viewer goes through every dish, keeps the focus and gives it back", async ({ page }) => {
   await page.goto("/carte");
   const total = await page.getByTestId("dish").getByRole("button").count();
-  const thumb = page.locator("#houmous").getByRole("button");
+  const dish = page
+    .getByTestId("dish")
+    .filter({ has: page.getByRole("button") })
+    .first();
+  const name = await dish.getByRole("heading").innerText();
+  const thumb = dish.getByRole("button");
   await thumb.click();
   const viewer = page.getByTestId("viewer");
   await expect(viewer).toBeVisible();
-  await expect(viewer).toContainText(/Houmous · \d+,\d\d\s€/);
+  await expect(viewer).toContainText(`${name} · `);
   await expect(viewer).toContainText(`1/${total}`);
   await page.keyboard.press("ArrowLeft");
   await expect(viewer).toContainText(`${total}/${total}`);
@@ -58,7 +64,7 @@ test("every dish is there with a price, and no accessibility violation", async (
   await page.goto("/carte");
   const dishes = page.getByTestId("dish");
   const texts = await dishes.allTextContents();
-  expect(texts.length).toBeGreaterThan(50);
+  expect(texts).toHaveLength(menuItems.length);
   for (const t of texts) expect(t).toMatch(/€|Prix sur place/);
   await expectNoA11yViolations(page);
 });

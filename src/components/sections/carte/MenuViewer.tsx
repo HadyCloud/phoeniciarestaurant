@@ -3,19 +3,16 @@
 import { useLenis } from "lenis/react";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Arrow, Close } from "@/components/ui/icons";
+import { cn } from "@/lib/format";
 
 export type Slide = {
   id: string;
-  name: string;
-  /** Already formatted. */
-  price: string;
+  name: ReactNode;
+  price: ReactNode;
   alt: string;
-  avif: string;
-  webp: string;
   src: string;
-  lqip: string;
-  w: number;
-  h: number;
+  /** What is known of our own photos only. One sent by the restaurateur comes in any shape. */
+  ours?: { avif: string; webp: string; lqip: string; w: number; h: number };
 };
 type Labels = { viewer: string; close: string; previous: string; next: string };
 
@@ -114,6 +111,7 @@ function Viewer({
   }, [lenis]);
 
   if (!slide) return null;
+  const { ours } = slide;
   const round =
     "grid size-12 shrink-0 cursor-pointer place-items-center rounded-full border border-rule text-fg transition-colors duration-500 hover:bg-fg hover:text-surface";
   return (
@@ -148,18 +146,29 @@ function Viewer({
           swipe.current = null;
           if (Math.abs(dx) > 48) toward(dx < 0);
         }}
-        className="fade-in block w-[min(100%,calc((100dvh-13rem)*1.25),68rem)] touch-pan-y select-none"
+        className={cn(
+          "fade-in flex w-[min(100%,calc((100dvh-13rem)*1.25),68rem)] touch-pan-y select-none items-center justify-center",
+          // On a computer, a photo of any shape keeps the frame of the others: the arrows do not move.
+          !ours && "lg:aspect-[5/4] lg:min-h-0",
+        )}
       >
-        <source type="image/avif" srcSet={slide.avif} sizes="(min-width: 1088px) 1088px, 100vw" />
-        <source type="image/webp" srcSet={slide.webp} sizes="(min-width: 1088px) 1088px, 100vw" />
+        {ours && (
+          <>
+            <source type="image/avif" srcSet={ours.avif} sizes="(min-width: 1088px) 1088px, 100vw" />
+            <source type="image/webp" srcSet={ours.webp} sizes="(min-width: 1088px) 1088px, 100vw" />
+          </>
+        )}
         <img
           src={slide.src}
           alt={slide.alt}
-          width={slide.w}
-          height={slide.h}
+          width={ours?.w}
+          height={ours?.h}
           draggable={false}
-          className="w-full rounded-[1.25rem] bg-cover object-cover sm:rounded-[1.75rem]"
-          style={{ aspectRatio: `${slide.w} / ${slide.h}`, backgroundImage: `url(${slide.lqip})` }}
+          className={cn(
+            "rounded-[1.25rem] bg-cover object-cover sm:rounded-[1.75rem]",
+            ours ? "w-full" : "max-h-[calc(100dvh-13rem)] max-w-full lg:max-h-full",
+          )}
+          style={ours && { aspectRatio: `${ours.w} / ${ours.h}`, backgroundImage: `url(${ours.lqip})` }}
         />
       </picture>
       <div className="flex w-[min(100%,calc((100dvh-13rem)*1.25),68rem)] items-center justify-between gap-4">

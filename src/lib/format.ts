@@ -1,3 +1,4 @@
+import type { Text } from "@/content/menu-schema";
 import type { Lang } from "@/i18n";
 
 export function cn(...classes: (string | false | null | undefined)[]): string {
@@ -9,6 +10,11 @@ export function formatPrice(value: number, lang: Lang): string {
   const n = value.toFixed(2);
   if (lang === "en") return `€${n}`;
   return lang === "fr" ? `${n.replace(".", ",")}\u202f€` : `\u200e${n}\u202f€\u200e`;
+}
+
+/** A text of the menu, in French as long as it has no translation. On the page itself, use <MenuText>. */
+export function menuText(text: Text, lang: Lang): string {
+  return text[lang] ?? text.fr;
 }
 
 /** Fills the `{name}` slots of a dictionary string. */

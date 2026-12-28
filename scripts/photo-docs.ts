@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { menuItems, SIGNATURE_IDS } from "../src/content/menu.ts";
+import { menuItems } from "../src/content/menu.ts";
 import { photos } from "../src/content/photos.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -16,12 +16,12 @@ const rows = await Promise.all(
   photos.map(async (photo) => {
     const { width, height } = await sharp(join(ROOT, "photos", photo.file)).metadata();
     const dishes = menuItems.filter((i) => i.photo === photo.id);
-    const home = dishes.some((i) => SIGNATURE_IDS.some((id) => id === i.id))
-      ? "Accueil et La Carte"
-      : "La Carte";
+    const home = dishes.some((i) => i.home) ? "Accueil et La Carte" : "La Carte";
     const where = dishes.length
       ? `${home} : ${dishes.map((i) => i.name.fr).join(", ")}`
-      : "Accueil : réserver";
+      : photo.file.startsWith("lieu/")
+        ? "Accueil : réserver"
+        : "Plus sur la carte";
     return `| \`photos/${photo.file}\` | ${where} | ${width} × ${height} | ${photo.source} |`;
   }),
 );

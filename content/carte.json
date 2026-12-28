@@ -1,0 +1,1200 @@
+{
+  "version": 1,
+  "languages": [
+    "fr",
+    "en",
+    "ar"
+  ],
+  "tags": {
+    "V": "Végétarien",
+    "VG": "Vegan",
+    "EPICE": "Épicé",
+    "A_PARTAGER": "À partager"
+  },
+  "categories": [
+    {
+      "id": "mezzes",
+      "name": {
+        "fr": "Mezzés",
+        "en": "Mezze",
+        "ar": "المزة"
+      },
+      "items": [
+        {
+          "id": "houmous",
+          "name": {
+            "fr": "Houmous",
+            "en": "Hummus",
+            "ar": "حمص"
+          },
+          "description": {
+            "fr": "Caviar de pois chiches, crème de sésame, citron et huile d'olive",
+            "en": "Chickpea purée, sesame cream, lemon and olive oil",
+            "ar": "حمص مهروس، طحينة، ليمون وزيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "photo": {
+            "small": "public/images/houmous-480.webp",
+            "large": "public/images/houmous-1200.webp"
+          }
+        },
+        {
+          "id": "caviar-aubergines",
+          "name": {
+            "fr": "Caviar d'aubergines",
+            "en": "Aubergine caviar",
+            "ar": "متبّل الباذنجان"
+          },
+          "description": {
+            "fr": "Caviar d'aubergines, crème de sésame, citron et huile d'olive",
+            "en": "Aubergine purée, sesame cream, lemon and olive oil",
+            "ar": "باذنجان مهروس، طحينة، ليمون وزيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 600
+            }
+          ],
+          "photo": {
+            "small": "public/images/caviar-aubergines-480.webp",
+            "large": "public/images/caviar-aubergines-1200.webp"
+          }
+        },
+        {
+          "id": "caviar-betteraves",
+          "name": {
+            "fr": "Caviar de betteraves",
+            "en": "Beetroot caviar",
+            "ar": "متبّل الشمندر"
+          },
+          "description": {
+            "fr": "Caviar d'aubergines, betteraves, crème de sésame, citron, huile d'olive",
+            "en": "Aubergine purée, beetroot, sesame cream, lemon, olive oil",
+            "ar": "باذنجان مهروس، شمندر، طحينة، ليمون، زيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 600
+            }
+          ],
+          "photo": {
+            "small": "public/images/caviar-betteraves-480.webp",
+            "large": "public/images/caviar-betteraves-1200.webp"
+          },
+          "featured": true,
+          "site": {
+            "home": 2
+          }
+        },
+        {
+          "id": "moussaka",
+          "name": {
+            "fr": "Moussaka végétarienne",
+            "en": "Vegetarian moussaka",
+            "ar": "مسقّعة نباتية"
+          },
+          "description": {
+            "fr": "Aubergines grillées, tomates et pois chiches",
+            "en": "Grilled aubergine, tomatoes and chickpeas",
+            "ar": "باذنجان مشوي، طماطم وحمص"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "tags": [
+            "V"
+          ],
+          "photo": {
+            "small": "public/images/moussaka-480.webp",
+            "large": "public/images/moussaka-1200.webp"
+          }
+        },
+        {
+          "id": "feuilles-de-vignes",
+          "name": {
+            "fr": "Feuilles de vignes",
+            "en": "Stuffed vine leaves",
+            "ar": "ورق عنب"
+          },
+          "description": {
+            "fr": "Feuilles de vignes farcies au riz",
+            "en": "Vine leaves stuffed with rice",
+            "ar": "ورق عنب محشو بالأرز"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "photo": {
+            "small": "public/images/feuilles-de-vignes-480.webp",
+            "large": "public/images/feuilles-de-vignes-1200.webp"
+          }
+        },
+        {
+          "id": "moudardara",
+          "name": {
+            "fr": "Moudardara",
+            "en": "Mudardara",
+            "ar": "مدردرة"
+          },
+          "description": {
+            "fr": "Mélange de riz aux lentilles, oignons rissolés",
+            "en": "Rice with lentils, fried onions",
+            "ar": "أرز بالعدس وبصل مقلي"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "photo": {
+            "small": "public/images/moudardara-480.webp",
+            "large": "public/images/moudardara-1200.webp"
+          }
+        },
+        {
+          "id": "boulgour",
+          "name": {
+            "fr": "Boulgour",
+            "en": "Bulgur",
+            "ar": "برغل"
+          },
+          "description": {
+            "fr": "Blé concassé aux tomates, poivrons et oignons",
+            "en": "Cracked wheat with tomatoes, peppers and onions",
+            "ar": "برغل بالطماطم والفلفل والبصل"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "photo": {
+            "small": "public/images/boulgour-480.webp",
+            "large": "public/images/boulgour-1200.webp"
+          }
+        },
+        {
+          "id": "laban-bi-khyar",
+          "name": {
+            "fr": "Laban bi khyar",
+            "en": "Laban bi khyar",
+            "ar": "لبن بخيار"
+          },
+          "description": {
+            "fr": "Yaourt libanais frais, concombres finement coupés, menthe séchée",
+            "en": "Fresh Lebanese yoghurt, finely cut cucumber, dried mint",
+            "ar": "لبن طازج، خيار مفروم ناعمًا، نعناع يابس"
+          },
+          "prices": [
+            {
+              "amount": 450
+            }
+          ]
+        },
+        {
+          "id": "batata-coriandre",
+          "name": {
+            "fr": "Batata coriandre",
+            "en": "Coriander potatoes",
+            "ar": "بطاطا بالكزبرة"
+          },
+          "description": {
+            "fr": "Pommes de terre sautées à la coriandre",
+            "en": "Potatoes sautéed with coriander",
+            "ar": "بطاطا مقلّبة بالكزبرة"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ]
+        },
+        {
+          "id": "labne",
+          "name": {
+            "fr": "Labné",
+            "en": "Labneh",
+            "ar": "لبنة"
+          },
+          "description": {
+            "fr": "Fromage crémeux à base de yaourt égoutté, huile d'olive",
+            "en": "Creamy cheese made from strained yoghurt, olive oil",
+            "ar": "جبنة كريمية من اللبن المصفّى، زيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assiettes-mezzes",
+      "name": {
+        "fr": "Assiettes mezzés",
+        "en": "Mezze platters",
+        "ar": "صحون المزة"
+      },
+      "items": [
+        {
+          "id": "assiette-mezzes",
+          "name": {
+            "fr": "Assiette de mezzés",
+            "en": "Mezze platter",
+            "ar": "صحن مزة"
+          },
+          "description": {
+            "fr": "Houmous, caviar de betteraves, taboulé, chankliche, 1 kebbé, 1 sambousik viande, 1 rakakat fromage",
+            "en": "Hummus, beetroot caviar, tabbouleh, shanklish, 1 kibbeh, 1 meat sambousek, 1 cheese rakakat",
+            "ar": "حمص، متبّل شمندر، تبولة، شنكليش، حبة كبة، سمبوسك لحمة، رقاقة جبنة"
+          },
+          "prices": [
+            {
+              "amount": 1290
+            }
+          ],
+          "photo": {
+            "small": "public/images/assiette-mezzes-480.webp",
+            "large": "public/images/assiette-mezzes-1200.webp"
+          },
+          "featured": true,
+          "site": {
+            "home": 1
+          }
+        },
+        {
+          "id": "assiette-vegetarienne",
+          "name": {
+            "fr": "Assiette végétarienne",
+            "en": "Vegetarian platter",
+            "ar": "صحن مزة نباتي"
+          },
+          "description": {
+            "fr": "Houmous, caviar, fattouche, chankliche, 1 fatayer épinard, 1 falafel, 1 rakakat fromage",
+            "en": "Hummus, aubergine caviar, fattoush, shanklish, 1 spinach fatayer, 1 falafel, 1 cheese rakakat",
+            "ar": "حمص، متبّل، فتوش، شنكليش، فطيرة سبانخ، حبة فلافل، رقاقة جبنة"
+          },
+          "prices": [
+            {
+              "amount": 1290
+            }
+          ],
+          "tags": [
+            "V"
+          ],
+          "photo": {
+            "small": "public/images/assiette-vegetarienne-480.webp",
+            "large": "public/images/assiette-vegetarienne-1200.webp"
+          }
+        },
+        {
+          "id": "mezzes-au-choix",
+          "name": {
+            "fr": "Mezzés au choix",
+            "en": "Mezze of your choice",
+            "ar": "مزة على ذوقك"
+          },
+          "description": {
+            "fr": "4 mezzés et 3 pièces, à choisir vous-même",
+            "en": "4 mezze and 3 bites, you choose",
+            "ar": "4 أصناف مزة و3 قطع من اختيارك"
+          },
+          "prices": [
+            {
+              "amount": 1290
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salades",
+      "name": {
+        "fr": "Salades",
+        "en": "Salads",
+        "ar": "السلطات"
+      },
+      "items": [
+        {
+          "id": "taboule",
+          "name": {
+            "fr": "Taboulé",
+            "en": "Tabbouleh",
+            "ar": "تبولة"
+          },
+          "description": {
+            "fr": "Persil et boulgour fin assaisonné, jus de citron et huile d'olive",
+            "en": "Parsley and seasoned fine bulgur, lemon juice and olive oil",
+            "ar": "بقدونس وبرغل ناعم متبّل، عصير ليمون وزيت زيتون"
+          },
+          "prices": [
+            {
+              "amount": 650
+            }
+          ],
+          "photo": {
+            "small": "public/images/taboule-480.webp",
+            "large": "public/images/taboule-1200.webp"
+          }
+        },
+        {
+          "id": "fattouche",
+          "name": {
+            "fr": "Fattouche",
+            "en": "Fattoush",
+            "ar": "فتوش"
+          },
+          "description": {
+            "fr": "Salade méditerranéenne, croûtons de pita",
+            "en": "Mediterranean salad, pita croutons",
+            "ar": "سلطة متوسطية مع خبز محمّص"
+          },
+          "prices": [
+            {
+              "amount": 650
+            }
+          ],
+          "photo": {
+            "small": "public/images/fattouche-480.webp",
+            "large": "public/images/fattouche-1200.webp"
+          }
+        },
+        {
+          "id": "chankliche",
+          "name": {
+            "fr": "Chankliche",
+            "en": "Shanklish",
+            "ar": "شنكليش"
+          },
+          "description": {
+            "fr": "Salade de feta affinée aux herbes et épices",
+            "en": "Salad of feta matured with herbs and spices",
+            "ar": "سلطة فيتا معتّقة بالأعشاب والبهارات"
+          },
+          "prices": [
+            {
+              "amount": 550
+            }
+          ],
+          "photo": {
+            "small": "public/images/chankliche-480.webp",
+            "large": "public/images/chankliche-1200.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grillades",
+      "name": {
+        "fr": "Grillades",
+        "en": "Grills",
+        "ar": "المشاوي"
+      },
+      "site": {
+        "note": {
+          "fr": "En assiette, avec accompagnement",
+          "en": "Served as a plate, with sides",
+          "ar": "تُقدَّم في صحن مع المقبلات"
+        }
+      },
+      "items": [
+        {
+          "id": "phoenicia-mix",
+          "name": {
+            "fr": "Phoenicia mix",
+            "en": "Phoenicia mix",
+            "ar": "Phoenicia ميكس"
+          },
+          "description": {
+            "fr": "1 brochette de kafta, 1 brochette de chich taouk, chawarma bœuf ou poulet, crème à l'ail, houmous, frites et salade au choix",
+            "en": "1 kafta skewer, 1 shish taouk skewer, beef or chicken shawarma, garlic cream, hummus, fries and a salad of your choice",
+            "ar": "سيخ كفتة، سيخ شيش طاووق، شاورما لحمة أو دجاج، كريما بالثوم، حمص، بطاطا مقلية وسلطة من اختيارك"
+          },
+          "prices": [
+            {
+              "amount": 1690
+            }
+          ],
+          "photo": {
+            "small": "public/images/phoenicia-mix-480.webp",
+            "large": "public/images/phoenicia-mix-1200.webp"
+          },
+          "featured": true,
+          "site": {
+            "home": 3
+          }
+        },
+        {
+          "id": "assiette-chawarma-viande",
+          "name": {
+            "fr": "Chawarma viande",
+            "en": "Beef shawarma",
+            "ar": "شاورما لحمة"
+          },
+          "description": {
+            "fr": "Émincé de bœuf aux épices, sauce sésame, frites et salade au choix",
+            "en": "Thinly sliced spiced beef, sesame sauce, fries and a salad of your choice",
+            "ar": "شرائح لحم بقر بالبهارات، صلصة طحينة، بطاطا مقلية وسلطة من اختيارك"
+          },
+          "prices": [
+            {
+              "amount": 1590
+            }
+          ],
+          "photo": {
+            "small": "public/images/assiette-chawarma-viande-480.webp",
+            "large": "public/images/assiette-chawarma-viande-1200.webp"
+          }
+        },
+        {
+          "id": "assiette-chawarma-poulet",
+          "name": {
+            "fr": "Chawarma poulet",
+            "en": "Chicken shawarma",
+            "ar": "شاورما دجاج"
+          },
+          "description": {
+            "fr": "Émincé de poulet mariné aux épices, crème à l'ail et frites",
+            "en": "Thinly sliced chicken marinated in spices, garlic cream and fries",
+            "ar": "شرائح دجاج متبّلة بالبهارات، كريما بالثوم وبطاطا مقلية"
+          },
+          "prices": [
+            {
+              "amount": 1490
+            }
+          ],
+          "photo": {
+            "small": "public/images/assiette-chawarma-poulet-480.webp",
+            "large": "public/images/assiette-chawarma-poulet-1200.webp"
+          }
+        },
+        {
+          "id": "assiette-chich-taouk",
+          "name": {
+            "fr": "Chich taouk, 2 brochettes",
+            "en": "Shish taouk, 2 skewers",
+            "ar": "شيش طاووق، سيخان"
+          },
+          "description": {
+            "fr": "Filet de poulet mariné aux épices, crème à l'ail, frites et salade au choix",
+            "en": "Chicken fillet marinated in spices, garlic cream, fries and a salad of your choice",
+            "ar": "فيليه دجاج متبّل بالبهارات، كريما بالثوم، بطاطا مقلية وسلطة من اختيارك"
+          },
+          "prices": [
+            {
+              "amount": 1390
+            }
+          ],
+          "photo": {
+            "small": "public/images/assiette-chich-taouk-480.webp",
+            "large": "public/images/assiette-chich-taouk-1200.webp"
+          }
+        },
+        {
+          "id": "assiette-kafta",
+          "name": {
+            "fr": "Kafta, 2 brochettes",
+            "en": "Kafta, 2 skewers",
+            "ar": "كفتة، سيخان"
+          },
+          "description": {
+            "fr": "Bœuf et agneau, herbes, oignons, houmous, frites et salade au choix",
+            "en": "Beef and lamb, herbs, onions, hummus, fries and a salad of your choice",
+            "ar": "لحم بقر وغنم، أعشاب، بصل، حمص، بطاطا مقلية وسلطة من اختيارك"
+          },
+          "prices": [
+            {
+              "amount": 1490
+            }
+          ],
+          "photo": {
+            "small": "public/images/assiette-kafta-480.webp",
+            "large": "public/images/assiette-kafta-1200.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sandwichs",
+      "name": {
+        "fr": "Sandwichs",
+        "en": "Wraps",
+        "ar": "السندويشات"
+      },
+      "items": [
+        {
+          "id": "sandwich-chawarma-boeuf",
+          "name": {
+            "fr": "Chawarma bœuf",
+            "en": "Beef shawarma",
+            "ar": "شاورما لحمة"
+          },
+          "description": {
+            "fr": "Émincé de bœuf, crudités, crème de sésame",
+            "en": "Thinly sliced beef, raw vegetables, sesame cream",
+            "ar": "شرائح لحم بقر، خضار، طحينة"
+          },
+          "prices": [
+            {
+              "amount": 800
+            }
+          ],
+          "photo": {
+            "small": "public/images/sandwich-chawarma-boeuf-480.webp",
+            "large": "public/images/sandwich-chawarma-boeuf-1200.webp"
+          },
+          "featured": true,
+          "site": {
+            "home": 4
+          }
+        },
+        {
+          "id": "sandwich-chawarma-poulet",
+          "name": {
+            "fr": "Chawarma poulet",
+            "en": "Chicken shawarma",
+            "ar": "شاورما دجاج"
+          },
+          "description": {
+            "fr": "Émincé de poulet, crudités, crème à l'ail",
+            "en": "Thinly sliced chicken, raw vegetables, garlic cream",
+            "ar": "شرائح دجاج، خضار، كريما بالثوم"
+          },
+          "prices": [
+            {
+              "amount": 750
+            }
+          ],
+          "photo": {
+            "small": "public/images/sandwich-chawarma-poulet-480.webp",
+            "large": "public/images/sandwich-chawarma-poulet-1200.webp"
+          }
+        },
+        {
+          "id": "sandwich-chich-taouk",
+          "name": {
+            "fr": "Chich taouk",
+            "en": "Shish taouk",
+            "ar": "شيش طاووق"
+          },
+          "description": {
+            "fr": "Filet de poulet mariné, crudités, crème à l'ail",
+            "en": "Marinated chicken fillet, raw vegetables, garlic cream",
+            "ar": "فيليه دجاج متبّل، خضار، كريما بالثوم"
+          },
+          "prices": [
+            {
+              "amount": 750
+            }
+          ],
+          "photo": {
+            "small": "public/images/sandwich-chich-taouk-480.webp",
+            "large": "public/images/sandwich-chich-taouk-1200.webp"
+          }
+        },
+        {
+          "id": "sandwich-kafta",
+          "name": {
+            "fr": "Kafta",
+            "en": "Kafta",
+            "ar": "كفتة"
+          },
+          "description": {
+            "fr": "Brochette de bœuf et d'agneau, crudités, houmous, crème de sésame",
+            "en": "Beef and lamb skewer, raw vegetables, hummus, sesame cream",
+            "ar": "سيخ لحم بقر وغنم، خضار، حمص، طحينة"
+          },
+          "prices": [
+            {
+              "amount": 800
+            }
+          ],
+          "photo": {
+            "small": "public/images/sandwich-kafta-480.webp",
+            "large": "public/images/sandwich-kafta-1200.webp"
+          }
+        },
+        {
+          "id": "sandwich-falafel",
+          "name": {
+            "fr": "Falafel",
+            "en": "Falafel",
+            "ar": "فلافل"
+          },
+          "description": {
+            "fr": "Falafels, crudités, crème de sésame",
+            "en": "Falafel, raw vegetables, sesame cream",
+            "ar": "فلافل، خضار، طحينة"
+          },
+          "prices": [
+            {
+              "amount": 700
+            }
+          ],
+          "tags": [
+            "V"
+          ],
+          "photo": {
+            "small": "public/images/sandwich-falafel-480.webp",
+            "large": "public/images/sandwich-falafel-1200.webp"
+          }
+        },
+        {
+          "id": "sandwich-phoenicia",
+          "name": {
+            "fr": "Phoenicia végétarienne",
+            "en": "Vegetarian Phoenicia",
+            "ar": "Phoenicia نباتي"
+          },
+          "description": {
+            "fr": "Aubergine, choux-fleurs, crudités, crème de sésame et frites",
+            "en": "Aubergine, cauliflower, raw vegetables, sesame cream and fries",
+            "ar": "باذنجان، قرنبيط، خضار، طحينة وبطاطا مقلية"
+          },
+          "prices": [
+            {
+              "amount": 700
+            }
+          ],
+          "tags": [
+            "V"
+          ],
+          "photo": {
+            "small": "public/images/sandwich-phoenicia-480.webp",
+            "large": "public/images/sandwich-phoenicia-1200.webp"
+          }
+        },
+        {
+          "id": "sandwich-makanek",
+          "name": {
+            "fr": "Makanek",
+            "en": "Makanek",
+            "ar": "مقانق"
+          },
+          "description": {
+            "fr": "Saucisses de bœuf, crudités, houmous",
+            "en": "Beef sausages, raw vegetables, hummus",
+            "ar": "نقانق لحم بقر، خضار، حمص"
+          },
+          "prices": [
+            {
+              "amount": 800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": {
+        "fr": "Burgers",
+        "en": "Burgers",
+        "ar": "البرغر"
+      },
+      "items": [
+        {
+          "id": "burger-kafta",
+          "name": {
+            "fr": "Kafta burger libanais",
+            "en": "Lebanese kafta burger",
+            "ar": "برغر كفتة لبناني"
+          },
+          "description": {
+            "fr": "Kafta grillée, sauce maison, oignons caramélisés, champignons, frites, fromage fondant et mélasse de grenade",
+            "en": "Grilled kafta, house sauce, caramelised onions, mushrooms, fries, melted cheese and pomegranate molasses",
+            "ar": "كفتة مشوية، صلصة البيت، بصل مكرمل، فطر، بطاطا مقلية، جبنة ذائبة ودبس رمان"
+          },
+          "prices": []
+        },
+        {
+          "id": "burger-chich-taouk",
+          "name": {
+            "fr": "Chich taouk burger",
+            "en": "Shish taouk burger",
+            "ar": "برغر شيش طاووق"
+          },
+          "description": {
+            "fr": "Taouk mariné aux épices libanaises, sauce à l'ail, frites, salade de choux, cornichons, mayonnaise et ketchup",
+            "en": "Chicken marinated in Lebanese spices, garlic sauce, fries, coleslaw, pickles, mayonnaise and ketchup",
+            "ar": "طاووق متبّل بالبهارات اللبنانية، صلصة ثوم، بطاطا مقلية، سلطة ملفوف، مخلل، مايونيز وكاتشب"
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "id": "formules",
+      "name": {
+        "fr": "Formules",
+        "en": "Set menus",
+        "ar": "وجبات كاملة"
+      },
+      "photos": false,
+      "site": {
+        "layout": "formules",
+        "band": "noir"
+      },
+      "items": [
+        {
+          "id": "formule-vegetarienne",
+          "name": {
+            "fr": "Végétarienne",
+            "en": "Vegetarian",
+            "ar": "الوجبة النباتية"
+          },
+          "description": {
+            "fr": "Sandwich falafel ou Phoenicia + frites + boisson",
+            "en": "Falafel or Phoenicia wrap + fries + drink",
+            "ar": "سندويش فلافل أو Phoenicia + بطاطا مقلية + مشروب"
+          },
+          "prices": [
+            {
+              "amount": 1050
+            }
+          ],
+          "tags": [
+            "V"
+          ]
+        },
+        {
+          "id": "formule-viandes",
+          "name": {
+            "fr": "Sandwich viandes",
+            "en": "Meat wrap",
+            "ar": "وجبة سندويش اللحوم"
+          },
+          "description": {
+            "fr": "Chawarma bœuf ou poulet, chich taouk ou kafta + frites + boisson",
+            "en": "Beef or chicken shawarma, shish taouk or kafta + fries + drink",
+            "ar": "شاورما لحمة أو دجاج، شيش طاووق أو كفتة + بطاطا مقلية + مشروب"
+          },
+          "prices": [
+            {
+              "amount": 1150
+            }
+          ]
+        },
+        {
+          "id": "formule-etudiants",
+          "name": {
+            "fr": "Étudiants",
+            "en": "Students",
+            "ar": "وجبة الطلاب"
+          },
+          "description": {
+            "fr": "Un sandwich au choix, végé ou viande + frites + boisson + sauce ketchup ou mayo",
+            "en": "Any wrap, veggie or meat + fries + drink + ketchup or mayo",
+            "ar": "سندويش من اختيارك، نباتي أو لحمة + بطاطا مقلية + مشروب + كاتشب أو مايونيز"
+          },
+          "prices": [
+            {
+              "amount": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pieces",
+      "name": {
+        "fr": "Pièces",
+        "en": "Bites",
+        "ar": "قطع"
+      },
+      "photos": false,
+      "site": {
+        "band": "noir",
+        "note": {
+          "fr": "Prix à la pièce",
+          "en": "Price per piece",
+          "ar": "السعر للقطعة الواحدة"
+        }
+      },
+      "items": [
+        {
+          "id": "kebbe",
+          "name": {
+            "fr": "Kebbé",
+            "en": "Kibbeh",
+            "ar": "كبة"
+          },
+          "description": {
+            "fr": "Boulette de boulgour à la viande",
+            "en": "Bulgur and meat ball",
+            "ar": "كرة برغل باللحمة"
+          },
+          "prices": [
+            {
+              "amount": 175
+            }
+          ]
+        },
+        {
+          "id": "falafel",
+          "name": {
+            "fr": "Falafel",
+            "en": "Falafel",
+            "ar": "فلافل"
+          },
+          "description": {
+            "fr": "Boulette vegan à base de pois chiches",
+            "en": "Vegan chickpea ball",
+            "ar": "كرة نباتية من الحمص"
+          },
+          "prices": [
+            {
+              "amount": 100
+            }
+          ],
+          "tags": [
+            "VG"
+          ]
+        },
+        {
+          "id": "samboussek",
+          "name": {
+            "fr": "Samboussek viande",
+            "en": "Meat sambousek",
+            "ar": "سمبوسك لحمة"
+          },
+          "description": {
+            "fr": "Chausson fourré à la viande",
+            "en": "Turnover filled with meat",
+            "ar": "معجّنة محشوة باللحمة"
+          },
+          "prices": [
+            {
+              "amount": 150
+            }
+          ]
+        },
+        {
+          "id": "rakakat",
+          "name": {
+            "fr": "Rakakat fromage",
+            "en": "Cheese rakakat",
+            "ar": "رقاقات جبنة"
+          },
+          "description": {
+            "fr": "Cigare fourré au fromage",
+            "en": "Crisp roll filled with cheese",
+            "ar": "أصابع محشوة بالجبنة"
+          },
+          "prices": [
+            {
+              "amount": 150
+            }
+          ]
+        },
+        {
+          "id": "fatayer",
+          "name": {
+            "fr": "Fatayer",
+            "en": "Fatayer",
+            "ar": "فطاير"
+          },
+          "description": {
+            "fr": "Triangle farci aux épinards citronnés",
+            "en": "Triangle filled with lemony spinach",
+            "ar": "مثلثات محشوة بالسبانخ والليمون"
+          },
+          "prices": [
+            {
+              "amount": 125
+            }
+          ]
+        },
+        {
+          "id": "safihat",
+          "name": {
+            "fr": "Safihat",
+            "en": "Sfiha",
+            "ar": "صفيحة"
+          },
+          "description": {
+            "fr": "Mini pizza libanaise à la viande",
+            "en": "Small Lebanese meat pizza",
+            "ar": "بيتزا لبنانية صغيرة باللحمة"
+          },
+          "prices": [
+            {
+              "amount": 150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accompagnements",
+      "name": {
+        "fr": "Accompagnements",
+        "en": "Sides",
+        "ar": "المقبلات الجانبية"
+      },
+      "photos": false,
+      "site": {
+        "band": "noir"
+      },
+      "items": [
+        {
+          "id": "minis-mezzes",
+          "name": {
+            "fr": "Minis mezzés",
+            "en": "Mini mezze",
+            "ar": "ميني مزة"
+          },
+          "description": {
+            "fr": "Houmous, caviar ou taboulé",
+            "en": "Hummus, caviar or tabbouleh",
+            "ar": "حمص أو متبّل أو تبولة"
+          },
+          "prices": [
+            {
+              "amount": 250
+            }
+          ]
+        },
+        {
+          "id": "frites",
+          "name": {
+            "fr": "Frites",
+            "en": "Fries",
+            "ar": "بطاطا مقلية"
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "petite",
+                "en": "small",
+                "ar": "صغيرة"
+              },
+              "amount": 350
+            },
+            {
+              "label": {
+                "fr": "grande",
+                "en": "large",
+                "ar": "كبيرة"
+              },
+              "amount": 450
+            }
+          ]
+        },
+        {
+          "id": "sauce",
+          "name": {
+            "fr": "Sauce au choix",
+            "en": "Sauce of your choice",
+            "ar": "صلصة على ذوقك"
+          },
+          "description": {
+            "fr": "Mayonnaise, ketchup, sésame ou ail",
+            "en": "Mayonnaise, ketchup, sesame or garlic",
+            "ar": "مايونيز أو كاتشب أو طحينة أو ثوم"
+          },
+          "prices": [
+            {
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": {
+        "fr": "Desserts",
+        "en": "Desserts",
+        "ar": "الحلويات"
+      },
+      "items": [
+        {
+          "id": "mohalabia",
+          "name": {
+            "fr": "Mohalabia",
+            "en": "Muhallabia",
+            "ar": "مهلبية"
+          },
+          "description": {
+            "fr": "Flan à la fleur d'oranger et à l'eau de rose",
+            "en": "Flan with orange blossom and rose water",
+            "ar": "مهلبية بماء الزهر وماء الورد"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ],
+          "photo": {
+            "small": "public/images/mohalabia-480.webp",
+            "large": "public/images/mohalabia-1200.webp"
+          },
+          "featured": true,
+          "site": {
+            "home": 5
+          }
+        },
+        {
+          "id": "mohalabia-cheesecake",
+          "name": {
+            "fr": "Mohalabia cheesecake",
+            "en": "Muhallabia cheesecake",
+            "ar": "تشيزكيك المهلبية"
+          },
+          "description": {
+            "fr": "Flan à la fleur d'oranger, à l'eau de rose et au sirop de fraise",
+            "en": "Flan with orange blossom, rose water and strawberry syrup",
+            "ar": "مهلبية بماء الزهر وماء الورد وشراب الفراولة"
+          },
+          "prices": [
+            {
+              "amount": 450
+            }
+          ]
+        },
+        {
+          "id": "baklawa",
+          "name": {
+            "fr": "Baklawa",
+            "en": "Baklava",
+            "ar": "بقلاوة"
+          },
+          "description": {
+            "fr": "Pâte feuilletée aux pistaches ou noix de cajou",
+            "en": "Filo pastry with pistachios or cashews",
+            "ar": "رقائق عجين بالفستق أو الكاجو"
+          },
+          "prices": [
+            {
+              "amount": 130
+            }
+          ]
+        },
+        {
+          "id": "tiramisu",
+          "name": {
+            "fr": "Tiramisu fait maison",
+            "en": "Homemade tiramisu",
+            "ar": "تيراميسو محضّر في المطعم"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ]
+        },
+        {
+          "id": "patisserie-orientale",
+          "name": {
+            "fr": "Pâtisserie orientale",
+            "en": "Oriental pastry",
+            "ar": "حلويات شرقية"
+          },
+          "prices": [
+            {
+              "amount": 250
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boissons",
+      "name": {
+        "fr": "Boissons",
+        "en": "Drinks",
+        "ar": "المشروبات"
+      },
+      "photos": false,
+      "items": [
+        {
+          "id": "verre-de-vin",
+          "name": {
+            "fr": "Verre de vin",
+            "en": "Glass of wine",
+            "ar": "كأس نبيذ"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ]
+        },
+        {
+          "id": "bouteille-de-vin",
+          "name": {
+            "fr": "Bouteille de vin",
+            "en": "Bottle of wine",
+            "ar": "زجاجة نبيذ"
+          },
+          "prices": [
+            {
+              "amount": 1500
+            }
+          ]
+        },
+        {
+          "id": "biere",
+          "name": {
+            "fr": "Bière, 25 cl",
+            "en": "Beer, 25 cl",
+            "ar": "بيرة، 25 سل"
+          },
+          "prices": [
+            {
+              "amount": 350
+            }
+          ]
+        },
+        {
+          "id": "soda",
+          "name": {
+            "fr": "Soda, 33 cl",
+            "en": "Soft drink, 33 cl",
+            "ar": "مشروب غازي، 33 سل"
+          },
+          "prices": [
+            {
+              "amount": 180
+            }
+          ]
+        },
+        {
+          "id": "red-bull",
+          "name": {
+            "fr": "Red Bull",
+            "en": "Red Bull",
+            "ar": "ريد بول"
+          },
+          "prices": [
+            {
+              "amount": 250
+            }
+          ]
+        },
+        {
+          "id": "eau",
+          "name": {
+            "fr": "Eau",
+            "en": "Water",
+            "ar": "ماء"
+          },
+          "prices": [
+            {
+              "amount": 150
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

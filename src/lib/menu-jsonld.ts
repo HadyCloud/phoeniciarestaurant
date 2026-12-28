@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/config/site";
-import type { Menu, MenuItem } from "@/content/menu-schema";
+import type { DishPhoto, Menu, MenuItem } from "@/content/menu-schema";
 import { type Lang, routes } from "@/i18n";
+import { menuText } from "@/lib/format";
 
 const offer = (price: number, name?: string) => ({
   "@type": "Offer",
@@ -9,12 +10,11 @@ const offer = (price: number, name?: string) => ({
   priceCurrency: "EUR",
 });
 
+const photoFile = (photo: DishPhoto) =>
+  typeof photo === "string" ? `/images/${photo}-960.webp` : photo.large;
+
 function itemJsonLd(item: MenuItem, lang: Lang) {
-  const offers = item.variants
-    ? item.variants.map((v) => offer(v.price, v.label[lang]))
-    : item.price !== null
-      ? offer(item.price)
-      : undefined;
+  const offers = item.prices.map(({ label, price }) => offer(price, label && menuText(label, lang)));
   const diet = item.tags.includes("VG")
     ? "VeganDiet"
     : item.tags.includes("V")
@@ -22,11 +22,11 @@ function itemJsonLd(item: MenuItem, lang: Lang) {
       : undefined;
   return {
     "@type": "MenuItem",
-    name: item.name[lang],
-    ...(item.description ? { description: item.description[lang] } : {}),
-    ...(item.photo ? { image: `${SITE_URL}/images/${item.photo}-960.webp` } : {}),
+    name: menuText(item.name, lang),
+    ...(item.description ? { description: menuText(item.description, lang) } : {}),
+    ...(item.photo ? { image: `${SITE_URL}${photoFile(item.photo)}` } : {}),
     ...(diet ? { suitableForDiet: `https://schema.org/${diet}` } : {}),
-    ...(offers ? { offers } : {}),
+    ...(offers.length ? { offers: offers.length > 1 ? offers : offers[0] } : {}),
   };
 }
 
@@ -40,7 +40,7 @@ export function menuJsonLd(menu: Menu, lang: Lang, name: string) {
     url: `${SITE_URL}${routes.carte}`,
     hasMenuSection: menu.categories.map((c) => ({
       "@type": "MenuSection",
-      name: c.title[lang],
+      name: menuText(c.name, lang),
       hasMenuItem: c.items.map((i) => itemJsonLd(i, lang)),
     })),
   };

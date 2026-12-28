@@ -52,12 +52,8 @@ describe("photo viewer", () => {
     name,
     price: "5,50 €",
     alt: `Bol de ${name}`,
-    avif: "",
-    webp: "",
     src: `/images/${id}.webp`,
-    lqip: "",
-    w: 5,
-    h: 4,
+    ours: { avif: "", webp: "", lqip: "", w: 5, h: 4 },
   });
   const slides = [slide("a", "Houmous"), slide("b", "Taboulé"), slide("c", "Fattouche")];
   const labels = { viewer: "Photos", close: "Fermer", previous: "Précédent", next: "Suivant" };

@@ -3,19 +3,19 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Emphasis, stripEmphasis } from "@/components/ui/Emphasis";
 import { Arrow, Stars } from "@/components/ui/icons";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { MenuText } from "@/components/ui/MenuText";
 import { Arcade } from "@/components/ui/Ornament";
 import { site } from "@/config/site";
-import { menu, menuItems } from "@/content/menu";
-import type { MenuCategory } from "@/content/menu-schema";
-import { photoById } from "@/content/photos";
+import { menu } from "@/content/menu";
+import type { MenuCategory, MenuItem } from "@/content/menu-schema";
 import type { Dictionary, Lang } from "@/i18n";
-import { cn } from "@/lib/format";
-import { fallbackSrc, getImage, srcSet } from "@/lib/media";
+import { cn, menuText } from "@/lib/format";
+import { dishAlt, fallbackSrc, getImage, srcSet } from "@/lib/media";
 import { menuJsonLd } from "@/lib/menu-jsonld";
 import { Category } from "./Category";
 import { MenuTabs } from "./MenuTabs";
 import { MenuViewer, type Slide } from "./MenuViewer";
-import { priceText } from "./price";
+import { PriceText } from "./Price";
 import { Trait } from "./Trait";
 
 /** Consecutive categories on the same paper share one band. */
@@ -29,25 +29,34 @@ function bands(categories: readonly MenuCategory[]): MenuCategory[][] {
   return out;
 }
 
+/** The photo of a dish in the viewer: one of ours in every size, or the single file sent by the restaurateur. */
+function slide(item: MenuItem, dict: Dictionary): Slide[] {
+  const lang = dict.lang as Lang;
+  const { id, name, photo } = item;
+  const img = typeof photo === "string" ? getImage(photo) : null;
+  const src = img ? fallbackSrc(img) : typeof photo === "object" && photo.large;
+  if (!src) return [];
+  return [
+    {
+      id,
+      name: <MenuText text={name} lang={lang} />,
+      price: <PriceText item={item} dict={dict} />,
+      alt: dishAlt(item, lang),
+      src,
+      ...(img && {
+        ours: { avif: srcSet(img, "avif"), webp: srcSet(img, "webp"), lqip: img.lqip, w: img.w, h: img.h },
+      }),
+    },
+  ];
+}
+
 export function MenuPage({ dict }: { dict: Dictionary }) {
   const lang = dict.lang as Lang;
   const c = dict.carte;
-  const slides: Slide[] = menuItems.flatMap((item) => {
-    const img = item.photo ? getImage(item.photo) : null;
-    if (!img) return [];
-    return {
-      id: item.id,
-      name: item.name[lang],
-      price: priceText(item, dict),
-      alt: photoById(img.id)?.alt[lang] ?? item.name[lang],
-      avif: srcSet(img, "avif"),
-      webp: srcSet(img, "webp"),
-      src: fallbackSrc(img),
-      lqip: img.lqip,
-      w: img.w,
-      h: img.h,
-    };
-  });
+  // Only the photos that the page shows: there are none in the rows and the set menus.
+  const slides = menu.categories
+    .filter((category) => category.layout === "cards")
+    .flatMap((category) => category.items.flatMap((item) => slide(item, dict)));
 
   return (
     <>
@@ -83,7 +92,7 @@ export function MenuPage({ dict }: { dict: Dictionary }) {
       <div className="theme-paper relative bg-surface text-fg">
         <Arcade className="absolute inset-x-0 bottom-full text-paper" />
         <MenuTabs
-          tabs={menu.categories.map((m) => ({ id: m.id, title: m.title[lang] }))}
+          tabs={menu.categories.map((m) => ({ id: m.id, title: menuText(m.name, lang) }))}
           label={dict.a11y.categories}
         />
         <MenuViewer

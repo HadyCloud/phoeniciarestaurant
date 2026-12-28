@@ -1,9 +1,11 @@
+import type { DishPhoto } from "@/content/menu-schema";
 import { cn } from "@/lib/format";
 import { fallbackSrc, getImage, objectPosition, squareSrcSet, srcSet } from "@/lib/media";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 
 type Props = {
-  id: string | undefined;
+  /** Id of one of the site's own photos, or the files of a photo sent by the restaurateur. */
+  photo: DishPhoto | undefined;
   /** Empty when the text right next to the photo already says it. */
   alt: string;
   sizes: string;
@@ -17,8 +19,29 @@ type Props = {
 };
 
 /** Pre-processed AVIF/WebP set with a blurred preview behind it and intrinsic dimensions (no layout shift). */
-export function Picture({ id, alt, sizes, className, imgClassName, priority, square, placeholder }: Props) {
-  const img = id ? getImage(id) : null;
+export function Picture({
+  photo,
+  alt,
+  sizes,
+  className,
+  imgClassName,
+  priority,
+  square,
+  placeholder,
+}: Props) {
+  const shared = {
+    loading: priority ? "eager" : "lazy",
+    fetchPriority: priority ? "high" : "auto",
+    decoding: priority ? "sync" : "async",
+    className: cn("h-full w-full object-cover", imgClassName),
+  } as const;
+  if (typeof photo === "object")
+    return (
+      <picture className={cn("block overflow-hidden bg-card", className)}>
+        <img src={square ? photo.small : photo.large} alt={alt} {...shared} />
+      </picture>
+    );
+  const img = photo ? getImage(photo) : null;
   if (!img) return <PhotoPlaceholder label={placeholder ?? alt} className={className} />;
   const position = square ? "50% 50%" : objectPosition(img);
   return (
@@ -38,10 +61,7 @@ export function Picture({ id, alt, sizes, className, imgClassName, priority, squ
         alt={alt}
         width={square ? 480 : img.w}
         height={square ? 480 : img.h}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding={priority ? "sync" : "async"}
-        className={cn("h-full w-full object-cover", imgClassName)}
+        {...shared}
         style={{
           objectPosition: position,
           backgroundImage: `url(${img.lqip})`,

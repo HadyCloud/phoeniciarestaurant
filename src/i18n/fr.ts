@@ -95,6 +95,7 @@ export const fr = {
     title: "La *Carte*",
     printed: ["Tous nos sandwichs et desserts sont faits maison", "Nos frites sont fraîches"],
     priceTbd: "Prix sur place",
+    extras: "En supplément :",
     enlarge: "Agrandir la photo",
     viewer: "Photos des plats",
     close: "Fermer",

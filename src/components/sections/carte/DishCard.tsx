@@ -1,11 +1,13 @@
 import { Zoom } from "@/components/ui/icons";
+import { MenuText } from "@/components/ui/MenuText";
 import { Picture } from "@/components/ui/Picture";
 import type { MenuItem } from "@/content/menu-schema";
-import { photoById } from "@/content/photos";
 import type { Dictionary, Lang } from "@/i18n";
-import { cn } from "@/lib/format";
+import { cn, menuText } from "@/lib/format";
+import { dishAlt } from "@/lib/media";
+import { Extras } from "./Extras";
 import { PhotoButton } from "./MenuViewer";
-import { priceText } from "./price";
+import { Price, priceLine } from "./Price";
 import { Tags } from "./Tags";
 
 /** Anchor of a dish: under the header and the category tabs. */
@@ -13,22 +15,22 @@ export const DISH_ANCHOR = "scroll-mt-[calc(var(--header-h)+5.5rem)]";
 
 type Props = { item: MenuItem; dict: Dictionary };
 
-/** Tag, name · dotted line · price, ingredients. Below 390 px the dots make room for the words. */
+/** Tag, name · dotted line · price, ingredients, extras. Below 390 px the dots make room for the words. */
 function Text({ item, dict, large }: Props & { large?: boolean }) {
   const lang = dict.lang as Lang;
   const size = large ? "text-title" : "text-dish";
   return (
     <>
       <Tags item={item} dict={dict} className="mb-1" />
-      <div className="flex items-baseline gap-3 max-[359px]:gap-2">
-        <h3 className={cn("display wrap-anywhere", size)}>{item.name[lang]}</h3>
+      <div className={cn(priceLine(item), "max-[359px]:gap-x-2")}>
+        <h3 className={cn("display wrap-anywhere", size)}>
+          <MenuText text={item.name} lang={lang} />
+        </h3>
         <span
           aria-hidden="true"
           className="min-w-4 flex-1 -translate-y-1 border-ornament border-b border-dotted max-[389px]:hidden"
         />
-        <p className={cn("display tabular ms-auto whitespace-nowrap text-accent", size)}>
-          {priceText(item, dict)}
-        </p>
+        <Price item={item} dict={dict} size={size} />
       </div>
       {item.description && (
         <p
@@ -37,9 +39,10 @@ function Text({ item, dict, large }: Props & { large?: boolean }) {
             large && "lg:mt-2 lg:text-lead lg:leading-normal",
           )}
         >
-          {item.description[lang]}
+          <MenuText text={item.description} lang={lang} />
         </p>
       )}
+      <Extras item={item} dict={dict} className="max-w-[46ch]" />
     </>
   );
 }
@@ -76,11 +79,11 @@ export function DishCard({ item, dict }: Props) {
       {item.photo && (
         <PhotoButton
           id={item.id}
-          label={`${dict.carte.enlarge}, ${item.name[lang]}`}
+          label={`${dict.carte.enlarge}, ${menuText(item.name, lang)}`}
           className="group relative block size-[5.75rem] shrink-0 cursor-zoom-in overflow-hidden rounded-[1rem] max-[359px]:size-[4.25rem] lg:size-[10rem] lg:rounded-[1.1rem]"
         >
           <Picture
-            id={item.photo}
+            photo={item.photo}
             alt=""
             square
             sizes="(min-width: 1024px) 160px, 92px"
@@ -113,12 +116,12 @@ export function FeaturedDish({ item, dict }: Props) {
       </div>
       <PhotoButton
         id={item.id}
-        label={`${dict.carte.enlarge}, ${item.name[lang]}`}
+        label={`${dict.carte.enlarge}, ${menuText(item.name, lang)}`}
         className="group relative block aspect-[16/10] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-[1.25rem] lg:aspect-[16/9] lg:w-1/2"
       >
         <Picture
-          id={item.photo}
-          alt={(item.photo && photoById(item.photo)?.alt[lang]) || ""}
+          photo={item.photo}
+          alt={dishAlt(item, lang)}
           sizes="(min-width: 1400px) 660px, (min-width: 1024px) 48vw, 92vw"
           className="size-full"
           imgClassName={ZOOM}

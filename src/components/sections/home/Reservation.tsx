@@ -65,7 +65,7 @@ export function Reservation({ dict }: { dict: Dictionary }) {
         ) : (
           <ImageReveal className="aspect-[4/3] rounded-[1.5rem] lg:aspect-[3/2] lg:rounded-[2rem]">
             <Picture
-              id="comptoir"
+              photo="comptoir"
               alt={photoById("comptoir")?.alt[lang] ?? ""}
               sizes="(min-width: 1400px) 520px, (min-width: 1024px) 38vw, 92vw"
               className="h-full w-full"
