@@ -32,6 +32,7 @@ export const CARTE = {
           description: { fr: "Pois chiches, 2 pains", en: "Chickpeas, 2 breads", ar: "حمص مع خبز" },
           prices: [{ amount: 550 }],
           tags: ["VG"],
+          allergens: ["gluten", "sesame"],
           photo: ours("houmous"),
         },
         signature(2, "caviar-betteraves", "Caviar de betteraves"),
@@ -81,6 +82,7 @@ export const CARTE = {
     {
       id: "accompagnements",
       name: { fr: "Accompagnements", en: "Sides", ar: "مقبلات" },
+      note: { fr: "Pour 2 personnes", en: "Former text", stale: ["en"] },
       photos: false,
       items: [
         {

@@ -399,12 +399,10 @@
         "en": "Grills",
         "ar": "المشاوي"
       },
-      "site": {
-        "note": {
-          "fr": "En assiette, avec accompagnement",
-          "en": "Served as a plate, with sides",
-          "ar": "تُقدَّم في صحن مع المقبلات"
-        }
+      "note": {
+        "fr": "En assiette, avec accompagnement",
+        "en": "Served as a plate, with sides",
+        "ar": "تُقدَّم في صحن مع المقبلات"
       },
       "items": [
         {
@@ -810,14 +808,14 @@
         "en": "Bites",
         "ar": "قطع"
       },
+      "note": {
+        "fr": "Prix à la pièce",
+        "en": "Price per piece",
+        "ar": "السعر للقطعة الواحدة"
+      },
       "photos": false,
       "site": {
-        "band": "noir",
-        "note": {
-          "fr": "Prix à la pièce",
-          "en": "Price per piece",
-          "ar": "السعر للقطعة الواحدة"
-        }
+        "band": "noir"
       },
       "items": [
         {

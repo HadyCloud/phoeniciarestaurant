@@ -44,7 +44,9 @@ Chaque fait n'est écrit qu'à un seul endroit. La pastille « Ouvert », le tab
 Le restaurateur change ses plats dans Locabey Editor, https://editor.locabey.com (dépôt `HadyCloud/locabey-editor`, qui fixe le format du fichier). Chaque publication est un commit ici, et Cloudflare republie le site.
 
 - L'éditeur n'écrit que `content/carte.json` et `public/carte-photos/` : les photos envoyées, et `version.json`, qui lui dit qu'une publication est en ligne.
-- `content/carte.json` se modifie aussi à la main : l'éditeur repart toujours de ce qui est sur GitHub. Les catégories se gèrent ainsi, de même que `site`, ce que seul ce site connaît : bande noire, note sous un titre, place sur la table de l'accueil (`home`, de 1 à 5).
+- `content/carte.json` se modifie aussi à la main : l'éditeur repart toujours de ce qui est sur GitHub. Les catégories se gèrent ainsi, avec la phrase sous leur titre (`note`), de même que `site`, ce que seul ce site connaît : bande noire, place sur la table de l'accueil (`home`, de 1 à 5).
+- Les allergènes d'un plat s'affichent en icônes sous sa description, avec leurs noms en bas de la carte. Icônes et noms sont dans `src/content/allergens.ts`, le même fichier que dans l'éditeur.
+- `content/carte-pdf.css` est le style de la carte que le restaurateur imprime depuis l'éditeur. Le site ne s'en sert pas.
 - **Prix**, en centimes. `[{ "amount": 550 }]` s'affiche « 5,50 € », `[]` s'affiche « Prix sur place ». Plusieurs prix portent chacun un `label`, comme les frites.
 - Un texte sans traduction à jour s'affiche en français. Un plat épuisé (`"hidden": true`) ou une catégorie vide ne s'affichent pas.
 - L'accueil montre toujours cinq plats (`"featured": true`), chacun avec une photo.

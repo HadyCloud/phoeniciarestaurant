@@ -6,9 +6,7 @@ test("the tabs follow the scroll, jump to a category and put it in the address",
   await page.goto("/carte");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("La Carte");
   const tabs = page.getByTestId("menu-tabs");
-  await expect(tabs.getByRole("link")).toHaveCount(
-    await page.getByRole("main").getByRole("heading", { level: 2 }).count(),
-  );
+  await expect(tabs.getByRole("link")).toHaveCount(await page.locator("h2[id^=titre-]").count());
   await tabs.getByRole("link", { name: "Desserts" }).click();
   await expect(page).toHaveURL(/\/carte\?cat=desserts$/);
   await expect(tabs.getByRole("link", { name: "Desserts" })).toHaveAttribute("aria-current", "true");

@@ -2,6 +2,7 @@ import { MenuText } from "@/components/ui/MenuText";
 import type { MenuItem } from "@/content/menu-schema";
 import type { Dictionary, Lang } from "@/i18n";
 import { cn, menuText } from "@/lib/format";
+import { DishAllergens } from "./Allergens";
 import { DISH_ANCHOR } from "./DishCard";
 import { Extras } from "./Extras";
 import { isPlain, Price, PriceText } from "./Price";
@@ -50,6 +51,7 @@ export function FormuleCard({ item, dict }: { item: MenuItem; dict: Dictionary }
             ))}
           </>
         )}
+        <DishAllergens item={item} dict={dict} />
         <Extras item={item} dict={dict} />
         {!disc && (
           <div className="mt-2 flex">
