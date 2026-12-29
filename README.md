@@ -110,7 +110,7 @@ NEXT_PUBLIC_SITE_URL=https://adresse-du-site.fr pnpm cf:deploy
 
 La commande refuse de partir sans adresse : sinon l'image de partage et les liens pour Google seraient faux. Depuis un ordinateur, se connecter d'abord avec `pnpm exec wrangler login`.
 
-Autre solution, sans ordinateur : dans Cloudflare, ouvrir le Worker `phoenicia`, puis Settings → Builds → Connect, et choisir ce dépôt. Commande de construction : vide. Commande de déploiement : `pnpm cf:deploy`. Commande des autres branches : celle que Cloudflare propose. Variable de compilation : `NEXT_PUBLIC_SITE_URL`. Le site se republie alors à chaque modification. Pas encore essayé. **Le restaurateur en a besoin** : sans cette liaison, ce qu'il publie depuis Locabey Editor arrive dans ce dépôt mais pas en ligne.
+Autre solution, sans ordinateur, déjà en place : ce dépôt est relié au Worker `phoenicia` dans Cloudflare (Settings → Builds), et le site se republie à chaque modification de `main`. Commande de construction : vide. Commande de déploiement : `pnpm cf:deploy`. Commande des autres branches : celle que Cloudflare propose. Variable de compilation : `NEXT_PUBLIC_SITE_URL`, à changer le jour où le site a son domaine. **Le restaurateur en a besoin** : sans cette liaison, ce qu'il publie depuis Locabey Editor arriverait dans ce dépôt mais pas en ligne.
 
 3. Dans Cloudflare, relier le domaine au Worker `phoenicia` (nom dans `wrangler.jsonc`).
 4. Mettre la nouvelle adresse sur la fiche Google et sur Instagram.
