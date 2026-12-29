@@ -5,6 +5,7 @@ import type { MenuItem } from "@/content/menu-schema";
 import type { Dictionary, Lang } from "@/i18n";
 import { cn, menuText } from "@/lib/format";
 import { dishAlt } from "@/lib/media";
+import { DishAllergens } from "./Allergens";
 import { Extras } from "./Extras";
 import { PhotoButton } from "./MenuViewer";
 import { Price, priceLine } from "./Price";
@@ -15,7 +16,7 @@ export const DISH_ANCHOR = "scroll-mt-[calc(var(--header-h)+5.5rem)]";
 
 type Props = { item: MenuItem; dict: Dictionary };
 
-/** Tag, name · dotted line · price, ingredients, extras. Below 390 px the dots make room for the words. */
+/** Tag, name · dotted line · price, ingredients, allergens, extras. Below 390 px the dots make room for the words. */
 function Text({ item, dict, large }: Props & { large?: boolean }) {
   const lang = dict.lang as Lang;
   const size = large ? "text-title" : "text-dish";
@@ -42,6 +43,7 @@ function Text({ item, dict, large }: Props & { large?: boolean }) {
           <MenuText text={item.description} lang={lang} />
         </p>
       )}
+      <DishAllergens item={item} dict={dict} />
       <Extras item={item} dict={dict} className="max-w-[46ch]" />
     </>
   );

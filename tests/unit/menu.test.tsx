@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
+import { MenuNote } from "@/components/sections/carte/Allergens";
+import { Category } from "@/components/sections/carte/Category";
 import { DishCard, FeaturedDish } from "@/components/sections/carte/DishCard";
 import { DishRow } from "@/components/sections/carte/DishRow";
 import { FormuleCard } from "@/components/sections/carte/FormuleCard";
@@ -88,6 +90,7 @@ describe("reading the menu", () => {
     expect(withPlate({ prices: [{ amount: -100 }] }).success).toBe(false);
     expect(withPlate({ name: { fr: " " } }).success).toBe(false);
     expect(withPlate({ tags: ["BIO"] }).success).toBe(false);
+    expect(withPlate({ allergens: ["noix"] }).success).toBe(false);
   });
 });
 
@@ -108,6 +111,14 @@ describe("a dish on the menu page", () => {
     expect(within(card).getByRole("button")).toHaveAccessibleName("Agrandir la photo, Houmous");
     expect(card.querySelector("img")).toHaveAttribute("src", "/images/houmous-sq-320.webp");
     expect(card.querySelectorAll("source")).toHaveLength(2);
+  });
+
+  it("shows its allergens as icons, with their names in the language of the page", () => {
+    const icons = within(show(<DishCard item={dish("houmous")} dict={en} />)).getByLabelText(
+      "Allergens: Gluten, Sesame",
+    );
+    expect(icons.querySelectorAll("svg")).toHaveLength(2);
+    expect(icons).toHaveTextContent("GlutenSesame");
   });
 
   it("shows the photo and the extras the restaurateur added", () => {
@@ -149,6 +160,32 @@ describe("a dish on the menu page", () => {
 
   it("says that the price is given on the spot when it is not published", () => {
     expect(show(<FormuleCard item={dish("du-jour")} dict={fr} />)).toHaveTextContent("Prix sur place");
+  });
+});
+
+it("writes the sentence of a category under its title", () => {
+  const [sides] = fixture.categories.slice(-1);
+  if (!sides) throw new Error("no category");
+  render(<Category category={sides} dict={en} />);
+  expect(screen.getByText("Pour 2 personnes")).toHaveAttribute("lang", "fr");
+});
+
+describe("the end of the menu", () => {
+  it("names the icons that are used, and only them", () => {
+    render(<MenuNote menu={fixture} dict={fr} />);
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Gluten", "Sésame"]);
+    expect(screen.getByText(/^Un plat sans icône peut quand même contenir un allergène/)).toBeInTheDocument();
+    expect(screen.getByText(/^Allergènes et compositions/)).toBeInTheDocument();
+  });
+
+  it("only has the note of the restaurant as long as no dish lists an allergen", () => {
+    const categories = fixture.categories.map((c) => ({
+      ...c,
+      items: c.items.map((i) => ({ ...i, allergens: [] })),
+    }));
+    render(<MenuNote menu={{ categories }} dict={fr} />);
+    expect(screen.getByText(/^Allergènes et compositions/)).toBeInTheDocument();
+    expect(screen.queryByRole("list")).toBeNull();
   });
 });
 

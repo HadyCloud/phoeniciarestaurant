@@ -1,6 +1,7 @@
 import { MenuText } from "@/components/ui/MenuText";
 import type { MenuItem } from "@/content/menu-schema";
 import type { Dictionary, Lang } from "@/i18n";
+import { DishAllergens } from "./Allergens";
 import { DISH_ANCHOR } from "./DishCard";
 import { Extras } from "./Extras";
 import { Price, priceLine } from "./Price";
@@ -27,6 +28,7 @@ export function DishRow({ item, dict }: { item: MenuItem; dict: Dictionary }) {
           <MenuText text={item.description} lang={lang} />
         </p>
       )}
+      <DishAllergens item={item} dict={dict} />
       <Extras item={item} dict={dict} />
     </li>
   );

@@ -74,7 +74,7 @@ writeFileSync(
 );
 copyFileSync("scripts/trial-worker.js", join(OUT, "worker.js"));
 
-const { $schema, assets, ...config } = JSON.parse(
+const { $schema, assets, build, ...config } = JSON.parse(
   readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""),
 );
 writeFileSync(

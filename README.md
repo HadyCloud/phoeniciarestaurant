@@ -44,7 +44,9 @@ Chaque fait n'est écrit qu'à un seul endroit. La pastille « Ouvert », le tab
 Le restaurateur change ses plats dans Locabey Editor, https://editor.locabey.com (dépôt `HadyCloud/locabey-editor`, qui fixe le format du fichier). Chaque publication est un commit ici, et Cloudflare republie le site.
 
 - L'éditeur n'écrit que `content/carte.json` et `public/carte-photos/` : les photos envoyées, et `version.json`, qui lui dit qu'une publication est en ligne.
-- `content/carte.json` se modifie aussi à la main : l'éditeur repart toujours de ce qui est sur GitHub. Les catégories se gèrent ainsi, de même que `site`, ce que seul ce site connaît : bande noire, note sous un titre, place sur la table de l'accueil (`home`, de 1 à 5).
+- `content/carte.json` se modifie aussi à la main : l'éditeur repart toujours de ce qui est sur GitHub. Les catégories se gèrent ainsi, avec la phrase sous leur titre (`note`), de même que `site`, ce que seul ce site connaît : bande noire, place sur la table de l'accueil (`home`, de 1 à 5).
+- Les allergènes d'un plat s'affichent en icônes sous sa description, avec leurs noms en bas de la carte. Icônes et noms sont dans `src/content/allergens.ts`, le même fichier que dans l'éditeur.
+- `content/carte-pdf.css` est le style de la carte que le restaurateur imprime depuis l'éditeur. Le site ne s'en sert pas.
 - **Prix**, en centimes. `[{ "amount": 550 }]` s'affiche « 5,50 € », `[]` s'affiche « Prix sur place ». Plusieurs prix portent chacun un `label`, comme les frites.
 - Un texte sans traduction à jour s'affiche en français. Un plat épuisé (`"hidden": true`) ou une catégorie vide ne s'affichent pas.
 - L'accueil montre toujours cinq plats (`"featured": true`), chacun avec une photo.
@@ -108,7 +110,7 @@ NEXT_PUBLIC_SITE_URL=https://adresse-du-site.fr pnpm cf:deploy
 
 La commande refuse de partir sans adresse : sinon l'image de partage et les liens pour Google seraient faux. Depuis un ordinateur, se connecter d'abord avec `pnpm exec wrangler login`.
 
-Autre solution, sans ordinateur : dans Cloudflare, ouvrir le Worker `phoenicia`, puis Settings → Builds → Connect, et choisir ce dépôt. Commande de déploiement : `pnpm cf:deploy`. Variable de compilation : `NEXT_PUBLIC_SITE_URL`. Le site se republie alors à chaque modification. Pas encore essayé. **Le restaurateur en a besoin** : sans cette liaison, ce qu'il publie depuis Locabey Editor arrive dans ce dépôt mais pas en ligne.
+Autre solution, sans ordinateur, déjà en place : ce dépôt est relié au Worker `phoenicia` dans Cloudflare (Settings → Builds), et le site se republie à chaque modification de `main`. Commande de construction : vide. Commande de déploiement : `pnpm cf:deploy`. Commande des autres branches : celle que Cloudflare propose. Variable de compilation : `NEXT_PUBLIC_SITE_URL`, à changer le jour où le site a son domaine. **Le restaurateur en a besoin** : sans cette liaison, ce qu'il publie depuis Locabey Editor arriverait dans ce dépôt mais pas en ligne.
 
 3. Dans Cloudflare, relier le domaine au Worker `phoenicia` (nom dans `wrangler.jsonc`).
 4. Mettre la nouvelle adresse sur la fiche Google et sur Instagram.

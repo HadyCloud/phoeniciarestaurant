@@ -4,6 +4,7 @@
  * file when the site is built, and turns it into what the pages show.
  */
 import { z } from "zod";
+import { ALLERGEN_KEYS } from "./allergens.ts";
 import { images } from "./generated/images.ts";
 
 export type Localized = { fr: string; en: string; ar: string };
@@ -64,6 +65,7 @@ const menuItemSchema = z
     prices: z.array(z.object({ label: text.optional(), amount })),
     addons: z.array(z.object({ name: text, amount })).default([]),
     tags: z.array(tagSchema).default([]),
+    allergens: z.array(z.enum(ALLERGEN_KEYS)).default([]),
     photo: photoSchema.optional(),
     /** Sold out: not shown. */
     hidden: z.boolean().default(false),
@@ -89,6 +91,8 @@ const menuCategorySchema = z
   .object({
     id,
     name: text,
+    /** A sentence under the title, that holds for all its dishes. */
+    note: text.optional(),
     /** false: a list without photos. The editor then asks for none. */
     photos: z.boolean().default(true),
     site: z
@@ -97,7 +101,6 @@ const menuCategorySchema = z
         layout: z.literal("formules").optional(),
         /** `noir`: on the black paper of the printed menu, with the names and prices in gold. */
         band: z.enum(["papier", "noir"]).default("papier"),
-        note: text.optional(),
       })
       .prefault({}),
     items: z.array(menuItemSchema),

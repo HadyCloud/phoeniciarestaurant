@@ -12,6 +12,7 @@ import type { Dictionary, Lang } from "@/i18n";
 import { cn, menuText } from "@/lib/format";
 import { dishAlt, fallbackSrc, getImage, srcSet } from "@/lib/media";
 import { menuJsonLd } from "@/lib/menu-jsonld";
+import { MenuNote } from "./Allergens";
 import { Category } from "./Category";
 import { MenuTabs } from "./MenuTabs";
 import { MenuViewer, type Slide } from "./MenuViewer";
@@ -132,12 +133,7 @@ export function MenuPage({ dict }: { dict: Dictionary }) {
                 {group.map((category) => (
                   <Category key={category.id} category={category} dict={dict} />
                 ))}
-                {i === all.length - 1 && (
-                  <p className="container-x mt-14 flex flex-col items-center gap-3 text-center text-muted">
-                    <span aria-hidden="true" className="losange text-ornament" />
-                    {c.note}
-                  </p>
-                )}
+                {i === all.length - 1 && <MenuNote menu={menu} dict={dict} />}
               </div>
             );
           })}
