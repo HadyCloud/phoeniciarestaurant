@@ -57,7 +57,7 @@ function Texts({ items }: { items: readonly string[] }) {
   );
 }
 
-/** Who publishes the site, who hosts it, and what it does with the visitor's data. Every fact comes from site.legal: a missing one shows as [FIELD]. */
+/** Who publishes the site, who hosts it, and what it does with the visitor's data. Every fact comes from site.legal: a missing one is hidden. */
 export function LegalPage({ dict }: { dict: Dictionary }) {
   const t = dict.legal;
   const { legal, address, email } = site;
@@ -108,7 +108,7 @@ export function LegalPage({ dict }: { dict: Dictionary }) {
                 [t.vat, ltr(legal.vat)],
                 [t.director, fill(t.directorRole, { name: legal.publisher })],
                 [t.phone, phone(telHref(), site.phone.display)],
-                [t.email, email ? phone(`mailto:${email}`, email) : ltr("[EMAIL]")],
+                ...(email ? [[t.email, phone(`mailto:${email}`, email)] as const] : []),
               ]}
             />
           </Block>
@@ -132,32 +132,30 @@ export function LegalPage({ dict }: { dict: Dictionary }) {
             <Texts items={t.cookiesTexts} />
           </Block>
           <Block id="avis-clients" title={t.reviews}>
-            <Texts items={[t.reviewsText]} />
+            <Texts items={[t.reviewsText, mediator ? "" : t.prevail]} />
           </Block>
-          <Block id="mediation" title={t.mediation}>
-            <div className="flex flex-col gap-6">
-              <Texts items={[t.mediationText]} />
-              <Facts
-                rows={[
-                  [
-                    t.mediator,
-                    mediator ? (
+          {mediator && (
+            <Block id="mediation" title={t.mediation}>
+              <div className="flex flex-col gap-6">
+                <Texts items={[t.mediationText]} />
+                <Facts
+                  rows={[
+                    [
+                      t.mediator,
                       <>
                         {ltr(mediator.name)}
                         <br />
                         {ltr(mediator.address)}
                         <br />
                         {phone(mediator.url, mediator.url.replace("https://", ""))}
-                      </>
-                    ) : (
-                      ltr("[MEDIATEUR]")
-                    ),
-                  ],
-                ]}
-              />
-              <Texts items={[t.prevail]} />
-            </div>
-          </Block>
+                      </>,
+                    ],
+                  ]}
+                />
+                <Texts items={[t.prevail]} />
+              </div>
+            </Block>
+          )}
         </div>
       </div>
     </>

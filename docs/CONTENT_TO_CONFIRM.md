@@ -87,8 +87,8 @@ Page `/mentions-legales`, liée en bas de toutes les pages. Fichier : `src/confi
 | Cloudflare, Inc., adresse et téléphone | Pages officielles de Cloudflare |
 
 - [ ] Le gérant est-il toujours Nicolas Greige ? À vérifier sur un Kbis récent.
-- [ ] Médiateur de la consommation : adhésion obligatoire, avec nom, adresse et site à publier. La page affiche `[MEDIATEUR]` en attendant (champ `legal.mediator`).
-- [ ] Adresse e-mail de contact : obligatoire, et introuvable publiquement. La page affiche `[EMAIL]` en attendant (champ `email`).
+- [ ] Médiateur de la consommation : adhésion obligatoire, avec nom, adresse et site à publier. La page masque cette partie en attendant (champ `legal.mediator`).
+- [ ] Adresse e-mail de contact : obligatoire, et introuvable publiquement. La page masque cette ligne en attendant (champ `email`).
 - [ ] Le capital est-il toujours de 1 000 € ?
 - [ ] L'hébergeur est Cloudflare. À corriger si le site est mis en ligne ailleurs.
 - [ ] Faire relire la page par la personne qui suit les questions juridiques du restaurant.

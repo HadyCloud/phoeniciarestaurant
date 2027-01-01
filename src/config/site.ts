@@ -51,7 +51,7 @@ export const site = {
     source: "Fiche Google et porte du restaurant (vidéo Instagram Df9fr7VO3pg)",
   },
 
-  /** Not found anywhere public. Required by law on /mentions-legales: "[EMAIL]" while null. */
+  /** Not found anywhere public. Required by law on /mentions-legales: hidden while null. */
   email: null as string | null,
 
   google: {
@@ -138,7 +138,7 @@ export const site = {
 
   /**
    * Page /mentions-legales. Public registers, still to be confirmed by the restaurant: CONTENT_TO_CONFIRM.md, part 5.
-   * A field left null shows between brackets on the page.
+   * A field left null is hidden on the page.
    */
   legal: {
     company: "LINA",
