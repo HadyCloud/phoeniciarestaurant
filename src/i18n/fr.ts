@@ -102,6 +102,7 @@ export const fr = {
     previous: "Plat précédent",
     next: "Plat suivant",
     note: "Allergènes et compositions : demandez à l'équipe. Prix service compris.",
+    alcohol: "L'abus d'alcool est dangereux pour la santé, à consommer avec modération.",
     tags: {
       V: "Végétarien",
       VG: "Vegan",
@@ -115,26 +116,50 @@ export const fr = {
   legal: {
     link: "Mentions légales",
     title: "Mentions *légales*",
-    metaTitle: "Mentions légales · Phoenicia, restaurant libanais à Lille",
-    metaDescription:
-      "Éditeur et hébergeur du site de Phoenicia, restaurant libanais à Lille, et vos données.",
     publisher: "Éditeur du site",
     company: "Société",
     companyLine: "{form} au capital de {capital}",
     seat: "Siège social",
+    siret: "SIRET",
     register: "Immatriculation",
     vat: "TVA intracommunautaire",
+    phone: "Téléphone",
+    email: "Email",
     director: "Directeur de la publication",
-    directorDefault: "Le gérant de la société",
+    directorRole: "{name}, représentant légal de la société",
     host: "Hébergeur",
     hostName: "Nom",
-    data: "Vos données",
-    dataTexts: [
-      "Ce site ne mesure pas votre visite et ne contient aucun formulaire.",
-      "Il pose un seul cookie, gardé un an, pour retenir votre langue si vous en changez.",
-      "Le plan du quartier vient d'OpenStreetMap, qui reçoit votre adresse IP quand il s'affiche. L'hébergeur la reçoit aussi, pour vous envoyer les pages.",
-      "Pour toute question sur vos données, appelez le restaurant. Vous pouvez aussi vous adresser à la CNIL.",
+    address: "Adresse",
+    website: "Site web",
+    ip: "Propriété intellectuelle",
+    metaTitle: "Mentions légales · Phoenicia, restaurant libanais à Lille",
+    metaDescription: "Éditeur, hébergeur, données personnelles et cookies du site de Phoenicia.",
+    ipTexts: [
+      "Les textes, le logo, les photos, la carte et la mise en page de ce site sont protégés. Ils appartiennent au restaurant ou à leurs auteurs respectifs : toute reproduction sans accord écrit est interdite.",
+      "Le plan vient d'OpenStreetMap, © les contributeurs d'OpenStreetMap, licence ODbL.",
+      "Les avis cités restent la propriété de leurs auteurs.",
     ],
+    data: "Données personnelles",
+    dataIntro:
+      "Ce site ne contient aucun formulaire, aucune publicité et aucun outil de mesure d'audience. Le restaurant n'y collecte aucune donnée sur vous.",
+    dataTexts: [
+      "Quand vous ouvrez une page, Cloudflare reçoit votre adresse IP, nécessaire pour vous envoyer le site et le protéger. OpenStreetMap la reçoit aussi quand le plan s'affiche.",
+      "Cloudflare est une société américaine : des données peuvent être traitées hors de l'Union européenne, avec les garanties prévues par le RGPD.",
+      "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur utilisation, et vous y opposer. Il suffit de contacter le restaurant, dont les coordonnées sont en haut de cette page. Vous pouvez aussi adresser une réclamation à la CNIL, sur cnil.fr.",
+    ],
+    cookies: "Cookies",
+    cookiesTexts: [
+      "Ce site pose un seul cookie, « lang », gardé un an, et seulement si vous changez de langue. Il retient votre choix. Si vous arrêtez les animations, votre navigateur s'en souvient jusqu'à la fermeture de l'onglet (« motion »).",
+      "Cloudflare peut ajouter un cookie technique de sécurité pour écarter les robots. Rien de tout cela ne sert à vous suivre : votre accord n'est pas requis, et aucun bandeau ne s'affiche.",
+    ],
+    reviews: "Avis clients",
+    reviewsText:
+      "Les avis affichés sont une sélection d'avis publiés sur Google. La note est celle de la fiche Google du restaurant à la date du relevé. Le restaurant n'a pas vérifié que leurs auteurs sont venus sur place.",
+    mediation: "Médiation de la consommation",
+    mediationText:
+      "En cas de litige, contactez d'abord le restaurant. Sans solution, vous pouvez saisir gratuitement le médiateur de la consommation dont il relève.",
+    mediator: "Médiateur",
+    prevail: "",
   },
   notFound: {
     eyebrow: "Page introuvable",

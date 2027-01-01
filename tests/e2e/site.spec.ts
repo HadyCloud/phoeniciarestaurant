@@ -92,7 +92,15 @@ test("legal notice: one tap from the foot of the page, with the company and the 
   for (const lang of ["fr", "en", "ar"]) {
     await visit("/mentions-legales", lang);
     const main = page.getByRole("main");
-    for (const fact of ["LINA", "RCS Lille Métropole 922 466 305", "FR82 922466305", "Cloudflare, Inc."])
+    for (const fact of [
+      "LINA",
+      "922 466 305 00013",
+      "RCS Lille Métropole 922 466 305",
+      "FR82 922466305",
+      "Nicolas Greige",
+      "Cloudflare, Inc.",
+      "+1 650 319 8930",
+    ])
       await expect(main).toContainText(fact);
     await expectNoA11yViolations(page);
   }

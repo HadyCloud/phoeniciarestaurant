@@ -80,14 +80,15 @@ Page `/mentions-legales`, liée en bas de toutes les pages. Fichier : `src/confi
 
 | Affiché | Source |
 |---|---|
-| LINA, SARL, RCS Lille Métropole 922 466 305, siège 9 place Philippe Lebon | Annuaire des entreprises, 23/12/2026 |
+| LINA, SARL à associé unique, SIRET 922 466 305 00013, RCS Lille Métropole 922 466 305, siège 9 place Philippe Lebon | Annuaire des entreprises, 01/01/2027 |
 | Capital de 1 000 € | BODACC A n° 20230045, annonce 1025, 5 mars 2023 : l'achat par LINA du fonds de restauration de cette adresse |
 | TVA FR82 922466305 | Registre européen VIES, valide le 24/12/2026, au nom de SARL LINA |
-| Directeur de la publication : « Le gérant de la société » | Rôle tenu de droit par le représentant légal |
+| Directeur de la publication : Nicolas Greige | Gérant de LINA, Annuaire des entreprises, 01/01/2027 |
 | Cloudflare, Inc., adresse et téléphone | Pages officielles de Cloudflare |
 
-- [ ] Nom du directeur de la publication : la loi demande un nom. À écrire dans `publisher` avec l'accord de la personne.
-- [ ] Adresse e-mail de contact : demandée aussi, et introuvable publiquement. L'ajouter à la page une fois connue.
+- [ ] Le gérant est-il toujours Nicolas Greige ? À vérifier sur un Kbis récent.
+- [ ] Médiateur de la consommation : adhésion obligatoire, avec nom, adresse et site à publier. La page affiche `[MEDIATEUR]` en attendant (champ `legal.mediator`).
+- [ ] Adresse e-mail de contact : obligatoire, et introuvable publiquement. La page affiche `[EMAIL]` en attendant (champ `email`).
 - [ ] Le capital est-il toujours de 1 000 € ?
 - [ ] L'hébergeur est Cloudflare. À corriger si le site est mis en ligne ailleurs.
 - [ ] Faire relire la page par la personne qui suit les questions juridiques du restaurant.

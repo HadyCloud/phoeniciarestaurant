@@ -58,7 +58,8 @@ export function MenuNote({ menu, dict }: { menu: Menu; dict: Dictionary }) {
     return (
       <p className={layout}>
         {losange}
-        {dict.carte.note}
+        <span>{dict.carte.note}</span>
+        <span>{dict.carte.alcohol}</span>
       </p>
     );
   return (
@@ -75,6 +76,7 @@ export function MenuNote({ menu, dict }: { menu: Menu; dict: Dictionary }) {
       </ul>
       <p>{ALLERGENS_NOTE[lang]}</p>
       <p>{dict.carte.note}</p>
+      <p>{dict.carte.alcohol}</p>
     </section>
   );
 }

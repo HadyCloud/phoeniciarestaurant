@@ -51,7 +51,7 @@ export const site = {
     source: "Fiche Google et porte du restaurant (vidéo Instagram Df9fr7VO3pg)",
   },
 
-  /** Not found anywhere public: hidden while null. */
+  /** Not found anywhere public. Required by law on /mentions-legales: "[EMAIL]" while null. */
   email: null as string | null,
 
   google: {
@@ -136,22 +136,28 @@ export const site = {
     source: "phoenicialille.com présente « Notre restaurant libanais » ; même gérant au registre",
   },
 
-  /** Page /mentions-legales. Public registers, still to be confirmed by the restaurant: CONTENT_TO_CONFIRM.md, part 5. */
+  /**
+   * Page /mentions-legales. Public registers, still to be confirmed by the restaurant: CONTENT_TO_CONFIRM.md, part 5.
+   * A field left null shows between brackets on the page.
+   */
   legal: {
     company: "LINA",
-    form: "SARL",
+    form: "SARL à associé unique",
+    siret: "922 466 305 00013",
     rcs: "RCS Lille Métropole 922 466 305",
     capital: 1000,
     vat: "FR82 922466305",
-    /** Legally required. While null, the page says "the manager of the company", who holds the role by law. */
-    publisher: null as string | null,
+    publisher: "Nicolas Greige",
     confirmed: false,
     source:
-      "Annuaire des entreprises ; capital : BODACC A 20230045, annonce 1025, 05/03/2023 ; TVA : VIES, 24/12/2026",
+      "Annuaire des entreprises, 01/01/2027 ; capital : BODACC A 20230045, annonce 1025, 05/03/2023 ; TVA : VIES, 01/01/2027",
+    /** Consumer mediator the restaurant has joined (Code de la consommation, L. 616-1). */
+    mediator: null as { readonly name: string; readonly address: string; readonly url: string } | null,
     host: {
       name: "Cloudflare, Inc.",
-      address: "101 Townsend St, San Francisco, CA 94107, USA",
+      address: "101 Townsend St., San Francisco, CA 94107, USA",
       phone: { value: "+16503198930", display: "+1 650 319 8930" },
+      url: "https://www.cloudflare.com",
     },
   },
 } as const;
