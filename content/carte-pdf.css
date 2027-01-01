@@ -45,7 +45,7 @@
   color: #dcb170;
 }
 
-.category { counter-increment: category; margin-bottom: 3.4mm; }
+.category { margin-bottom: 3.4mm; }
 .heading { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; column-gap: 5mm; padding-bottom: 1.9mm; text-align: center; }
 .heading::before, .heading::after { content: ""; margin-bottom: 3mm; border-top: .25mm solid var(--line); }
 .heading h2 { grid-area: 1 / 2; font: 600 15pt/1.1 var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--ink); }
@@ -59,7 +59,7 @@
 #pieces .dishes, #accompagnements .dishes { grid-template-columns: repeat(3, 1fr); }
 .category:has(.photo) .dish { gap: 3.2mm; padding: 1.3mm 3.2mm 1.3mm 1.3mm; border-radius: 3.4mm; background: rgba(221, 207, 186, .4); }
 .category:has(.photo) .dish:not(:has(.photo)) { padding-left: 3.2mm; }
-.photo { width: 16mm; height: 16mm; border-radius: 2.2mm; }
+.photo { width: 29mm; height: 23mm; border-radius: 2.2mm; }
 .line { gap: 1.4mm; margin-bottom: .5mm; }
 .name { font: 11.5pt/1.12 var(--title); }
 .price { font: 11.2pt/1.1 var(--title); color: var(--accent); }
@@ -73,6 +73,7 @@
 
 /* The set menus, framed as on the printed menu of the restaurant: the price in a gold disc at the corner. */
 .category[data-layout="formules"] {
+  --price-width: 0px;
   .dishes { grid-template-columns: repeat(3, 1fr); gap: 5mm; }
   .dish { position: relative; margin: 4mm 4mm 0 0; padding: 4mm; border: .4mm solid var(--ink); }
   .line::before { display: none; }
